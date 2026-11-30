@@ -7,6 +7,10 @@ export default {
   LOGIN: 'auth/login',
   LOGOUT: 'auth/logout',
   ME: 'auth/me',
+  FORGOT_PASSWORD: 'auth/forgot-password',
+  RESET_PASSWORD: 'auth/reset-password',
+  VERIFY_EMAIL: 'auth/verify-email',
+  RESEND_VERIFICATION: 'auth/resend-verification',
   // TENANT
   TENANT_INFO: 'tenant/info',
   // Trades

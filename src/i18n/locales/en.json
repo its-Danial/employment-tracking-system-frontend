@@ -75,7 +75,10 @@
     "payments": "Payments",
     "team": "Team",
     "newContract": "New contract",
-    "editContract": "Edit contract"
+    "editContract": "Edit contract",
+    "forgotPassword": "Forgot password",
+    "resetPassword": "New password",
+    "verifyEmail": "Confirm email"
   },
   "auth": {
     "welcomeBack": "Welcome back",
@@ -91,7 +94,27 @@
     "signUp": "Create account",
     "loggedOut": "Logged out",
     "sessionExpired": "Your session has expired, please log in again.",
-    "rememberMe": "Keep me logged in for 30 days"
+    "rememberMe": "Keep me logged in for 30 days",
+    "forgotPassword": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Enter your email and we'll send you a link to choose a new password.",
+    "sendLink": "Send reset link",
+    "linkSent": "If an account uses {email}, a reset link is on its way. It works for 1 hour. Check your spam folder if it doesn't arrive.",
+    "backToLogin": "Back to log in",
+    "resetTitle": "Choose a new password",
+    "resetHint": "You'll be logged out on every other device.",
+    "newPassword": "New password",
+    "savePassword": "Save new password",
+    "passwordChanged": "Password changed. Log in with your new password.",
+    "linkMissing": "This link is incomplete. Ask for a new one.",
+    "askNewLink": "Ask for a new link",
+    "verifying": "Confirming your email…",
+    "emailConfirmed": "Email confirmed. Welcome!",
+    "checkEmailTitle": "Check your email",
+    "checkEmailHint": "We sent a link to {email}. Click it to confirm your email and log in. It works for 24 hours.",
+    "resendLink": "Send the link again",
+    "linkResent": "Link sent again. Check your inbox and spam folder.",
+    "notVerified": "Confirm your email to log in. Lost the email?"
   },
   "validation": {
     "required": "{field} is required",
@@ -261,7 +284,9 @@
     "noFlights": "No upcoming flights. Ticketed candidates show here.",
     "latest": "Latest updates",
     "noActivity": "Updates to candidates show here.",
-    "openStage": "See candidates at {stage}"
+    "openStage": "See candidates at {stage}",
+    "expiring": "Expiring documents",
+    "expiringHint": "Passport has less than 6 months left"
   },
   "candidates": {
     "subtitle": "Everyone you're processing, from registration to departure.",
@@ -312,7 +337,16 @@
     "anyAgent": "Any agent",
     "anyEmployer": "Any employer",
     "anyTrade": "Any trade",
-    "needsAttention": "Needs attention"
+    "needsAttention": "Needs attention",
+    "passportExpiry": "Passport expiry",
+    "medicalValidUntil": "Medical valid until",
+    "expiring": "Expiring documents",
+    "expiry": {
+      "passport_expired": "Passport expired {date}",
+      "passport_expiring": "Passport expires {date}",
+      "medical_expired": "Medical expired {date}",
+      "medical_expiring": "Medical expires {date}"
+    }
   },
   "contracts": {
     "subtitle": "Contracts from employers, and the visas each one brings.",
@@ -394,7 +428,9 @@
     "create": "Add candidate",
     "save": "Save changes",
     "created": "{name} added",
-    "saved": "Changes saved"
+    "saved": "Changes saved",
+    "passportExpiryDate": "Passport expiry date",
+    "passportExpiryHint": "Saudi Arabia needs at least 6 months left."
   },
   "steps": {
     "title": "Next step",

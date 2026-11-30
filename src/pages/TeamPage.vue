@@ -12,7 +12,7 @@ const { user } = storeToRefs(userStore)
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-4xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.team')" :subtitle="t('team.subtitle')" />
     <TeamManager
       :scope="{ kind: 'company' }"

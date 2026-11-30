@@ -104,7 +104,7 @@ const remove = (company: Company) =>
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.companies')" :subtitle="t('companies.subtitle')">
       <AccessControl :permission="PERMISSIONS.companies.create">
         <Button :label="t('companies.add')" @click="openForm()">

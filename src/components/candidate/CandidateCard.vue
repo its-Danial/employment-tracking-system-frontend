@@ -7,6 +7,7 @@ import { formatRelativeTime, formatShortDate } from '@/lib/utils'
 import { CANDIDATE_STAGE } from '@/shared/candidate'
 import type { CandidateSummary } from '@/shared/entities'
 import { RouteName } from '@/types/router'
+import ExpiryWarnings from './ExpiryWarnings.vue'
 import StageStamp from './StageStamp.vue'
 import StageTrack from './StageTrack.vue'
 
@@ -46,6 +47,8 @@ const flight = computed(() => {
     </div>
 
     <StageTrack :candidate />
+
+    <ExpiryWarnings :warnings="candidate.expiryWarnings" />
 
     <div class="flex items-center justify-between gap-3 text-sm text-muted-color">
       <span dir="ltr" class="tabular-nums">{{ candidate.passportNumber }}</span>

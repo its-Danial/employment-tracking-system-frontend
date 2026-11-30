@@ -54,7 +54,7 @@ const statusClass: Record<ContractStatus, string> = {
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.contracts')" :subtitle="t('contracts.subtitle')">
       <AccessControl :permission="PERMISSIONS.contracts.create">
         <Button as="router-link" :to="{ name: RouteName.NewContract }" :label="t('contracts.add')">

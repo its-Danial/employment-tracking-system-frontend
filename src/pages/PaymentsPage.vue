@@ -74,7 +74,7 @@ const summary = computed(() => [
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-6xl flex-col gap-8">
+  <div class="page gap-8">
     <PageHeader :title="t('pageTitles.payments')" :subtitle="t('payments.subtitle')" />
 
     <!-- What's still owed leads, the three figures it's made of sit beside it -->
@@ -128,6 +128,7 @@ const summary = computed(() => [
           class="w-full sm:w-48"
         />
         <DatePicker
+          append-to="self"
           v-model="dateRange"
           selection-mode="range"
           date-format="dd/mm/yy"

@@ -34,7 +34,7 @@ const flightDay = (date: string) => {
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-8">
+  <div class="page gap-8">
     <PageHeader
       :title="t('pageTitles.dashboard')"
       :subtitle="
@@ -96,7 +96,7 @@ const flightDay = (date: string) => {
       </ol>
     </section>
 
-    <div class="grid gap-3 sm:grid-cols-3">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <AppCard class="gap-1">
         <span class="text-sm text-muted-color">{{ t('dashboard.departedRecently') }}</span>
         <Skeleton v-if="isLoading" width="2.5rem" height="1.75rem" />
@@ -118,6 +118,14 @@ const flightDay = (date: string) => {
           {{ dashboard?.blockedCount }}
         </span>
         <span class="text-sm text-muted-color">{{ t('dashboard.blockedHint') }}</span>
+      </AppCard>
+      <AppCard :to="{ name: RouteName.Candidates, query: { expiring: 'true' } }" class="gap-1">
+        <span class="text-sm text-muted-color">{{ t('dashboard.expiring') }}</span>
+        <Skeleton v-if="isLoading" width="2.5rem" height="1.75rem" />
+        <span v-else class="text-2xl font-semibold tabular-nums">
+          {{ dashboard?.expiringCount }}
+        </span>
+        <span class="text-sm text-muted-color">{{ t('dashboard.expiringHint') }}</span>
       </AppCard>
       <AppCard :to="{ name: RouteName.Contracts }" class="gap-1">
         <span class="text-sm text-muted-color">{{ t('dashboard.visasUsed') }}</span>

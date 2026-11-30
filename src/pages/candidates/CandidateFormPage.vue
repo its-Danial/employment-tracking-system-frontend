@@ -52,6 +52,7 @@ const initialValues = computed(() => {
     fatherName: c?.fatherName ?? '',
     dateOfBirth: fromApiDate(c?.dateOfBirth),
     passportNumber: c?.passportNumber ?? '',
+    passportExpiryDate: fromApiDate(c?.passportExpiryDate),
     cnicNumber: c?.cnicNumber ?? '',
     phoneNumber: c?.phoneNumber ?? '',
     agentUuid: c?.agent?.uuid ?? null,
@@ -68,6 +69,7 @@ const resolver = computed(() =>
       fatherName: rules.text(t('candidateForm.fatherName'), { min: 2, max: 100 }),
       dateOfBirth: rules.date(t('candidateForm.dateOfBirth'), { past: true }),
       passportNumber: rules.passport(t('candidateForm.passportNumber')),
+      passportExpiryDate: rules.date(t('candidateForm.passportExpiryDate')),
       cnicNumber: rules.cnic(t('candidateForm.cnicNumber')),
       phoneNumber: rules.optionalText(t('candidateForm.phoneNumber'), { max: 30 }),
       notes: rules.optionalText(t('candidateForm.notes'), { max: 2000 }),
@@ -117,6 +119,7 @@ async function handleSubmit(event: FormSubmitEvent) {
     fatherName: values.fatherName.trim(),
     dateOfBirth: toApiDate(parsePickedDate(values.dateOfBirth)!),
     passportNumber: values.passportNumber.trim().toUpperCase(),
+    passportExpiryDate: toApiDate(parsePickedDate(values.passportExpiryDate)!),
     cnicNumber: values.cnicNumber,
     phoneNumber: values.phoneNumber?.trim() || null,
     agentUuid: values.agentUuid ?? null,
@@ -146,7 +149,7 @@ const backTo = computed(() =>
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-3xl flex-col gap-8">
+  <div class="page page-narrow gap-8">
     <router-link
       :to="backTo"
       class="flex w-fit items-center gap-2 text-sm text-muted-color hover:text-color"
@@ -167,6 +170,10 @@ const backTo = computed(() =>
       <Skeleton height="10rem" border-radius="0.75rem" />
     </div>
 
+    <!--
+      DatePicker only shows `model-value`, not the Form's initial values.
+      `append-to="self"` keeps the calendar from covering the Save button.
+    -->
     <Form
       v-else
       v-slot="$form"
@@ -212,6 +219,26 @@ const backTo = computed(() =>
             />
           </FormField>
           <FormField
+            :label="t('candidateForm.passportExpiryDate')"
+            for="passportExpiryDate"
+            :hint="t('candidateForm.passportExpiryHint')"
+            :state="$form.passportExpiryDate"
+            :server-error="serverErrors.passportExpiryDate"
+          >
+            <DatePicker
+              append-to="self"
+              input-id="passportExpiryDate"
+              name="passportExpiryDate"
+              :model-value="$form.passportExpiryDate?.value"
+              date-format="dd/mm/yy"
+              placeholder="dd/mm/yyyy"
+              show-icon
+              icon-display="input"
+              dir="ltr"
+              fluid
+            />
+          </FormField>
+          <FormField
             :label="t('candidateForm.cnicNumber')"
             for="cnicNumber"
             :state="$form.cnicNumber"
@@ -234,8 +261,10 @@ const backTo = computed(() =>
             :server-error="serverErrors.dateOfBirth"
           >
             <DatePicker
+              append-to="self"
               input-id="dateOfBirth"
               name="dateOfBirth"
+              :model-value="$form.dateOfBirth?.value"
               date-format="dd/mm/yy"
               placeholder="dd/mm/yyyy"
               :max-date="new Date()"

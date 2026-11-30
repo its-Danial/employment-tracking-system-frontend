@@ -151,7 +151,7 @@ const errors = computed(() => form.errors.value)
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-4xl flex-col gap-8">
+  <div class="page page-narrow gap-8">
     <router-link
       :to="{ name: RouteName.Contracts }"
       class="flex w-fit items-center gap-2 text-sm text-muted-color hover:text-color"
@@ -228,6 +228,7 @@ const errors = computed(() => form.errors.value)
             :server-error="errors.startDate"
           >
             <DatePicker
+              append-to="self"
               v-model="form.values.value.startDate"
               input-id="contract-start"
               date-format="dd/mm/yy"
@@ -245,6 +246,7 @@ const errors = computed(() => form.errors.value)
             :server-error="errors.endDate"
           >
             <DatePicker
+              append-to="self"
               v-model="form.values.value.endDate"
               input-id="contract-end"
               date-format="dd/mm/yy"

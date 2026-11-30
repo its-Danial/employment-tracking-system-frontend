@@ -103,7 +103,7 @@ const remove = (agent: Agent) =>
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.agents')" :subtitle="t('agents.subtitle')">
       <AccessControl :permission="PERMISSIONS.agents.create">
         <Button :label="t('agents.add')" @click="openForm()">

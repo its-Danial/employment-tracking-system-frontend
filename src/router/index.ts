@@ -118,6 +118,24 @@ const router = createRouter({
           component: () => import('@/pages/auth/RegisterPage.vue'),
           meta: { titleKey: 'register' },
         },
+        {
+          path: 'forgot-password',
+          name: RouteName.ForgotPassword,
+          component: () => import('@/pages/auth/ForgotPasswordPage.vue'),
+          meta: { titleKey: 'forgotPassword' },
+        },
+        {
+          path: 'reset-password',
+          name: RouteName.ResetPassword,
+          component: () => import('@/pages/auth/ResetPasswordPage.vue'),
+          meta: { titleKey: 'resetPassword' },
+        },
+        {
+          path: 'verify-email',
+          name: RouteName.VerifyEmail,
+          component: () => import('@/pages/auth/VerifyEmailPage.vue'),
+          meta: { titleKey: 'verifyEmail' },
+        },
       ],
     },
     {

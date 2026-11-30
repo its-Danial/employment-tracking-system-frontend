@@ -21,7 +21,14 @@ export interface LoginUserRequest {
 
 // RESPONSE
 
-export type RegisterUserResponse = SuccessResponse<AuthSession>
+export interface ResetPasswordRequest {
+  /** From the emailed link */
+  token: string
+  password: string
+}
+
+/** Confirming the email logs the user in */
+export type VerifyEmailResponse = SuccessResponse<AuthSession>
 
 export type LoginUserResponse = SuccessResponse<AuthSession>
 

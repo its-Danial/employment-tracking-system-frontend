@@ -49,3 +49,7 @@ export function getFieldErrors(error: unknown): Record<string, string> {
  * Requests cancelled on purpose (navigating away, a newer search) are not errors to report
  */
 export const isCancelledRequest = (error: unknown) => isCancel(error)
+
+/** The API's error code, e.g. `E_EMAIL_NOT_VERIFIED`, when it sent one */
+export const getErrorCode = (error: unknown) =>
+  isAxiosError<ApiErrorResponse>(error) ? error.response?.data?.code : undefined

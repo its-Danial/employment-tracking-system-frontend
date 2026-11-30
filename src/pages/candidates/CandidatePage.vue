@@ -13,7 +13,12 @@ import StageStamp from '@/components/candidate/StageStamp.vue'
 import VisaStamps from '@/components/candidate/VisaStamps.vue'
 import LedgerPanel from '@/components/payment/LedgerPanel.vue'
 import { formatBackendDateForDisplay, formatRelativeTime } from '@/lib/utils'
-import { CANDIDATE_ACTIVITY, type CandidateStage } from '@/shared/candidate'
+import {
+  CANDIDATE_ACTIVITY,
+  type CandidateStage,
+  DOCUMENT_VALIDITY,
+  medicalExpiryDate,
+} from '@/shared/candidate'
 import type { Candidate, CandidateActivity } from '@/shared/entities'
 import { PERMISSIONS } from '@/shared/permissions'
 import { RouteName } from '@/types/router'
@@ -54,6 +59,10 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
         },
         { label: t('candidates.visaNumber'), value: c.visaNumber, ltr: true },
         { label: t('candidates.medical'), value: t(`medicalStatus.${c.medicalStatus}`) },
+        // Hidden until the medical's 90 days are confirmed, see DOCUMENT_VALIDITY
+        ...(DOCUMENT_VALIDITY.medicalWarnings
+          ? [{ label: t('candidates.medicalValidUntil'), value: formatDate(medicalExpiryDate(c)) }]
+          : []),
         { label: t('candidates.eNumber'), value: c.eNumber, ltr: true },
       ],
     },
@@ -73,7 +82,7 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-6xl flex-col gap-8">
+  <div class="page gap-8">
     <router-link
       :to="{ name: RouteName.Candidates }"
       class="flex w-fit items-center gap-2 text-sm text-muted-color hover:text-color"

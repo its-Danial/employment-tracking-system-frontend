@@ -2,20 +2,19 @@
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { z } from 'zod'
+import authServices from '@/api/services/auth-services'
 import { useFormRules } from '@/composables/use-form-rules'
 import { useTenantStore } from '@/stores/tenant'
-import { useUserStore } from '@/stores/user'
+import { useToastStore } from '@/stores/toast'
 import { RouteName } from '@/types/router'
 import type { FormSubmitEvent } from '@primevue/forms/form'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 
 const { t } = useI18n()
-const router = useRouter()
 const rules = useFormRules()
+const toast = useToastStore()
 
-const userStore = useUserStore()
 const { tenant } = storeToRefs(useTenantStore())
 
 const resolver = computed(() =>
@@ -30,17 +29,33 @@ const resolver = computed(() =>
 
 const credentials = ref({ fullName: '', email: '', password: '' })
 const loading = ref(false)
+/** Set after sign-up, the email must be verified before logging in */
+const sentTo = ref<string | null>(null)
 
 async function handleSubmit(event: FormSubmitEvent) {
   if (!event.valid) return
   try {
     loading.value = true
-    await userStore.register(event.values as typeof credentials.value)
-    await router.push({ name: RouteName.Dashboard })
+    const values = event.values as typeof credentials.value
+    await authServices.register(values)
+    sentTo.value = values.email
   } catch {
     // The API error toast already explains what went wrong
   } finally {
     loading.value = false
+  }
+}
+
+const resending = ref(false)
+async function resend() {
+  try {
+    resending.value = true
+    await authServices.resendVerification(sentTo.value!)
+    toast.success(t('auth.linkResent'))
+  } catch {
+    // The API error toast already explains what went wrong
+  } finally {
+    resending.value = false
   }
 }
 </script>
@@ -70,7 +85,21 @@ async function handleSubmit(event: FormSubmitEvent) {
       </div>
     </header>
 
+    <div v-if="sentTo" class="flex flex-col gap-4" role="status">
+      <h3 class="text-lg font-semibold">{{ t('auth.checkEmailTitle') }}</h3>
+      <p class="text-muted-color">{{ t('auth.checkEmailHint', { email: sentTo }) }}</p>
+      <Button
+        :label="t('auth.resendLink')"
+        severity="secondary"
+        variant="outlined"
+        class="self-start"
+        :loading="resending"
+        @click="resend"
+      />
+    </div>
+
     <Form
+      v-else
       v-slot="$form"
       :initial-values="credentials"
       :resolver

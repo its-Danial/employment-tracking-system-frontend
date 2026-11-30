@@ -79,7 +79,7 @@ const remove = (trade: Trade) =>
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.trades')" :subtitle="t('trades.subtitle')">
       <AccessControl :permission="PERMISSIONS.trades.create">
         <Button :label="t('trades.add')" @click="openForm()">

@@ -11,6 +11,7 @@ import type {
   CandidateStep,
   CandidateVisaStatus,
   DocumentType,
+  ExpiryWarningType,
   PaymentKind,
   PaymentMethod,
 } from './candidate.js'
@@ -144,12 +145,15 @@ export interface CandidateSummary extends Timestamps {
   name: string
   fatherName: string
   passportNumber: string
+  passportExpiryDate: ISODateString | null
   phoneNumber: string | null
   stage: CandidateStage
   medicalStatus: CandidateMedicalStatus
   visaStatus: CandidateVisaStatus
   flightDate: ISODateString | null
   flightNumber: string | null
+  /** Passport or medical expired or running out, empty once departed */
+  expiryWarnings: { type: ExpiryWarningType; date: ISODateString }[]
   /** From the visa the candidate is placed on, null until placed */
   trade: { uuid: UUID; name: string } | null
   company: { uuid: UUID; name: string; country: string } | null
@@ -205,6 +209,8 @@ export interface Dashboard {
   departedLast30Days: number
   /** Medically unfit or visa rejected, they can't move forward */
   blockedCount: number
+  /** Not departed, with a passport or medical expired or running out */
+  expiringCount: number
   visas: { total: number; allocated: number }
   /** Ticketed candidates flying from today on, soonest first */
   upcomingFlights: CandidateSummary[]
@@ -221,6 +227,7 @@ export interface CandidateRequest {
   dateOfBirth: ISODateString
   /** Two letters and seven digits, e.g. AB1234567 */
   passportNumber: string
+  passportExpiryDate: ISODateString
   /** 12345-1234567-1 */
   cnicNumber: string
   phoneNumber?: string | null

@@ -77,7 +77,8 @@ function toggleSidebar() {
         <ThemeButton />
       </header>
 
-      <main class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <!-- Keep the scrollbar space, so short and long pages line up -->
+      <main class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable]">
         <router-view />
       </main>
     </div>

@@ -284,6 +284,7 @@ const visaOptions = computed(() => optionsRes.value?.data.visas ?? [])
           :server-error="errors.date"
         >
           <DatePicker
+            append-to="self"
             v-model="values.date"
             input-id="step-date"
             date-format="dd/mm/yy"

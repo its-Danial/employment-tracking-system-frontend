@@ -39,6 +39,8 @@ export interface ApiFieldError {
 
 export interface ApiErrorResponse {
   message?: string
+  /** Error code, e.g. `E_EMAIL_NOT_VERIFIED` when the email is not verified yet */
+  code?: string
   /** Present on validation errors (422) */
   errors?: ApiFieldError[]
 }

@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { useToast } from 'primevue/usetoast'
 import { computed, ref, watch } from 'vue'
-import type { LoginUserRequest, RegisterUserRequest } from '@/api/services/auth-services'
+import type { LoginUserRequest } from '@/api/services/auth-services'
 import authServices from '@/api/services/auth-services'
 import i18n from '@/i18n'
 import queryClient from '@/lib/query-client'
@@ -112,10 +112,11 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  async function register(payload: RegisterUserRequest) {
-    const { user: userData, token } = (await authServices.register(payload)).data
+  /** The link in the verification email logs the new user in */
+  async function verifyEmail(token: string) {
+    const { user: userData, token: session } = (await authServices.verifyEmail(token)).data
     user.value = userData
-    accessToken.value = token
+    accessToken.value = session
     isUserRefreshed.value = true
   }
 
@@ -134,7 +135,7 @@ export const useUserStore = defineStore('user', () => {
     refreshUser,
     login,
     logout,
-    register,
+    verifyEmail,
     $reset,
   }
 })

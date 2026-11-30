@@ -5,16 +5,30 @@ import type {
   LoginUserRequest,
   LoginUserResponse,
   RegisterUserRequest,
-  RegisterUserResponse,
+  ResetPasswordRequest,
+  VerifyEmailResponse,
 } from './types'
 
+const guest = { attachAccessToken: false } as const
+
 export default {
+  /** Sends a verification email, login works once it's verified */
   async register(payload: RegisterUserRequest) {
-    return (
-      await api.post<RegisterUserResponse>(endpoints.REGISTER, payload, {
-        attachAccessToken: false,
-      })
-    ).data
+    await api.post(endpoints.REGISTER, payload, guest)
+  },
+  async forgotPassword(email: string) {
+    await api.post(endpoints.FORGOT_PASSWORD, { email }, guest)
+  },
+  async resetPassword(payload: ResetPasswordRequest) {
+    await api.post(endpoints.RESET_PASSWORD, payload, guest)
+  },
+  async verifyEmail(token: string) {
+    // The page shows the error itself
+    const config = { ...guest, showErrorMessageToast: false }
+    return (await api.post<VerifyEmailResponse>(endpoints.VERIFY_EMAIL, { token }, config)).data
+  },
+  async resendVerification(email: string) {
+    await api.post(endpoints.RESEND_VERIFICATION, { email }, guest)
   },
   async login(payload: LoginUserRequest) {
     return (

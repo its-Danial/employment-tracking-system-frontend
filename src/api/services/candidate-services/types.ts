@@ -17,6 +17,7 @@ export interface CandidatesQuery extends PaginationQuery<CandidateSortColumn> {
   companyUuid?: string
   tradeUuid?: string
   needsAttention?: boolean
+  expiring?: boolean
 }
 
 // RESPONSE

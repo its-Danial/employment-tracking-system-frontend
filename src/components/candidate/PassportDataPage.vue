@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import GuillochePattern from '@/components/GuillochePattern.vue'
 import { ageFrom, formatBackendDateForDisplay, initialsOf } from '@/lib/utils'
 import type { Candidate } from '@/shared/entities'
+import ExpiryWarnings from './ExpiryWarnings.vue'
 
 /**
  * The candidate's identity laid out like the data page of a passport: photo, fields and the
@@ -14,6 +15,11 @@ const { t } = useI18n()
 
 const fields = computed(() => [
   { label: t('candidates.passport'), value: candidate.passportNumber, ltr: true },
+  {
+    label: t('candidates.passportExpiry'),
+    value:
+      candidate.passportExpiryDate && formatBackendDateForDisplay(candidate.passportExpiryDate),
+  },
   { label: t('candidates.cnic'), value: candidate.cnicNumber, ltr: true },
   {
     label: t('candidates.dateOfBirth'),
@@ -38,8 +44,12 @@ const machineLines = computed(() => {
   const surname = names.pop() ?? ''
   const line1 = `P<PAK${surname}<<${names.join('<')}`.padEnd(44, '<').slice(0, 44)
   const number = candidate.passportNumber.padEnd(9, '<')
-  const birth = candidate.dateOfBirth.slice(2).replace(/-/g, '')
-  const line2 = `${number}${checkDigit(number)}PAK${birth}${checkDigit(birth)}`
+  const yymmdd = (date: string) => date.slice(2).replace(/-/g, '')
+  const birth = yymmdd(candidate.dateOfBirth)
+  // Sex isn't recorded, so it stays a filler
+  const expiry = candidate.passportExpiryDate ? yymmdd(candidate.passportExpiryDate) : ''
+  const expiryPart = expiry ? `${expiry}${checkDigit(expiry)}` : ''
+  const line2 = `${number}${checkDigit(number)}PAK${birth}${checkDigit(birth)}<${expiryPart}`
     .padEnd(44, '<')
     .slice(0, 44)
   return [line1, line2]
@@ -97,6 +107,8 @@ const machineLines = computed(() => {
             </dd>
           </div>
         </dl>
+
+        <ExpiryWarnings :warnings="candidate.expiryWarnings" />
       </div>
     </div>
 

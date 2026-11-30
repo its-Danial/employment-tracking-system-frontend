@@ -6,6 +6,9 @@ export enum RouteName {
   // Auth Pages
   Login = 'login',
   Register = 'register',
+  ForgotPassword = 'forgot-password',
+  ResetPassword = 'reset-password',
+  VerifyEmail = 'verify-email',
 
   // App Page
   Dashboard = 'dashboard',

@@ -8,6 +8,25 @@
   }
 
   /*
+   * Same width on every page, so the title doesn't move between pages. Forms add .page-narrow.
+   */
+  .page {
+    @apply mx-auto flex w-full max-w-7xl flex-col p-5 md:p-8;
+  }
+
+  .page-narrow > * {
+    @apply w-full max-w-4xl;
+  }
+
+  /*
+   * A closing popup still fades over the page, it shouldn't catch clicks meant for Save.
+   */
+  .p-anchored-overlay-leave-active,
+  .p-connected-overlay-leave-active {
+    pointer-events: none;
+  }
+
+  /*
    * Chip: a filter that's on or off (stage, status, kind). One look everywhere so people learn
    * it once. Active chips are filled with the company colour.
    */

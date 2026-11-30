@@ -25,7 +25,14 @@ const route = useRoute()
 const router = useRouter()
 
 /** Filters kept in the address, so dashboard links, shared links and "back" land on them */
-const URL_FILTERS = ['stage', 'agentUuid', 'companyUuid', 'tradeUuid', 'needsAttention'] as const
+const URL_FILTERS = [
+  'stage',
+  'agentUuid',
+  'companyUuid',
+  'tradeUuid',
+  'needsAttention',
+  'expiring',
+] as const
 
 function filtersFromUrl(): Pick<CandidatesQuery, (typeof URL_FILTERS)[number]> {
   const text = (key: string) =>
@@ -37,6 +44,7 @@ function filtersFromUrl(): Pick<CandidatesQuery, (typeof URL_FILTERS)[number]> {
     companyUuid: text('companyUuid'),
     tradeUuid: text('tradeUuid'),
     needsAttention: text('needsAttention') === 'true' || undefined,
+    expiring: text('expiring') === 'true' || undefined,
   }
 }
 
@@ -116,7 +124,7 @@ const sort = computed({
 </script>
 
 <template>
-  <div class="page-padding mx-auto flex w-full max-w-7xl flex-col gap-6">
+  <div class="page gap-6">
     <PageHeader :title="t('pageTitles.candidates')" :subtitle="t('candidates.subtitle')">
       <AccessControl :permission="PERMISSIONS.candidates.create">
         <Button
@@ -204,6 +212,16 @@ const sort = computed({
       >
         <ExclamationTriangleIcon class="size-4!" />
         {{ t('candidates.needsAttention') }}
+      </button>
+      <button
+        type="button"
+        class="chip"
+        :class="{ 'chip-active': filters.expiring }"
+        :aria-pressed="!!filters.expiring"
+        @click="filters.expiring = filters.expiring ? undefined : true"
+      >
+        <ClockIcon class="size-4!" />
+        {{ t('candidates.expiring') }}
       </button>
       <Button
         v-if="hasFilters"
