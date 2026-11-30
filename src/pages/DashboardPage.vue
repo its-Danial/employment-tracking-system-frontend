@@ -6,7 +6,7 @@ import AppCard from '@/components/AppCard.vue'
 import MeterBar from '@/components/MeterBar.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { type AppLocale, LOCALES } from '@/i18n'
-import { formatRelativeTime } from '@/lib/utils'
+import { formatMoney, formatRelativeTime } from '@/lib/utils'
 import { CANDIDATE_STAGE, CANDIDATE_STAGE_ORDER } from '@/shared/candidate'
 import { RouteName } from '@/types/router'
 
@@ -144,6 +144,63 @@ const flightDay = (date: string) => {
           :label="t('dashboard.visasUsed')"
           class="mt-2"
         />
+      </AppCard>
+    </div>
+
+    <!-- Only for people who see money: what came in, and what agents still owe -->
+    <div v-if="dashboard?.collected && dashboard.agentAccounts" class="grid gap-3 lg:grid-cols-2">
+      <AppCard
+        :to="{ name: RouteName.Payments, query: { view: 'monthly' } }"
+        class="flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div class="flex flex-col gap-1">
+          <span class="text-sm text-muted-color">{{ t('dashboard.collectedThisMonth') }}</span>
+          <span dir="ltr" class="text-2xl font-semibold tracking-tight rtl:text-right">
+            {{ formatMoney(dashboard.collected.thisMonth) }}
+          </span>
+        </div>
+        <dl class="flex gap-6 text-sm sm:text-end rtl:sm:text-start">
+          <div class="flex flex-col">
+            <dt class="text-muted-color">{{ t('dashboard.lastMonth') }}</dt>
+            <dd dir="ltr" class="font-semibold rtl:text-right">
+              {{ formatMoney(dashboard.collected.lastMonth) }}
+            </dd>
+          </div>
+          <div class="flex flex-col">
+            <dt class="text-muted-color">{{ t('dashboard.thisYear') }}</dt>
+            <dd dir="ltr" class="font-semibold rtl:text-right">
+              {{ formatMoney(dashboard.collected.thisYear) }}
+            </dd>
+          </div>
+        </dl>
+      </AppCard>
+      <AppCard
+        :to="{ name: RouteName.Agents, query: { sort: 'overdue' } }"
+        class="flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div class="flex flex-col gap-1">
+          <span class="text-sm text-muted-color">{{ t('dashboard.owedByAgents') }}</span>
+          <span dir="ltr" class="text-2xl font-semibold tracking-tight rtl:text-right">
+            {{ formatMoney(dashboard.agentAccounts.balance) }}
+          </span>
+        </div>
+        <div class="flex flex-col gap-1 sm:items-end rtl:sm:items-start">
+          <span
+            v-if="dashboard.agentAccounts.overdue"
+            class="font-semibold text-red-700 dark:text-red-400"
+          >
+            {{
+              t('dashboard.agentsOverdue', {
+                amount: formatMoney(dashboard.agentAccounts.overdue),
+                count: dashboard.agentAccounts.overdueAgents,
+              })
+            }}
+          </span>
+          <span v-else class="font-semibold text-green-700 dark:text-green-400">
+            {{ t('dashboard.agentsUpToDate') }}
+          </span>
+          <span class="text-sm text-muted-color">{{ t('dashboard.seeAgents') }}</span>
+        </div>
       </AppCard>
     </div>
 

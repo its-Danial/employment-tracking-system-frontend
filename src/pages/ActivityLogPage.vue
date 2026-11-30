@@ -81,7 +81,7 @@ const ACTION_GROUPS: Record<string, string[]> = {
   candidates: ['candidate', 'document', 'payment'],
   contracts: ['contract'],
   companies: ['company'],
-  agents: ['agent'],
+  agents: ['agent', 'agent_payment'],
   trades: ['trade'],
   team: ['user', 'team'],
   other: ['audit', 'platform'],

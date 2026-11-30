@@ -1,8 +1,9 @@
 import api from '@/api'
 import endpoints from '@/api/endpoints'
 import type { SuccessResponse } from '@/shared/api'
-import type { Agent, Company, Contract } from '@/shared/entities'
+import type { Agent, AgentPaymentRequest, Company, Contract, Payment } from '@/shared/entities'
 import type {
+  AgentAccountResponse,
   AgentRequest,
   AgentsQuery,
   AgentsResponse,
@@ -36,6 +37,15 @@ export default {
   },
   async deleteAgent(uuid: Agent['uuid']) {
     await api.delete(`${endpoints.AGENTS}/${uuid}`)
+  },
+  async fetchAgentAccount(uuid: Agent['uuid'], signal?: AbortSignal) {
+    return (await api.get<AgentAccountResponse>(endpoints.AGENT_ACCOUNT(uuid), { signal })).data
+  },
+  async recordAgentPayment(uuid: Agent['uuid'], payload: AgentPaymentRequest) {
+    return (await api.post<AgentAccountResponse>(endpoints.AGENT_PAYMENTS(uuid), payload)).data
+  },
+  async deleteAgentPayment(uuid: Agent['uuid'], paymentUuid: Payment['uuid']) {
+    return (await api.delete<AgentAccountResponse>(endpoints.AGENT_PAYMENT(uuid, paymentUuid))).data
   },
   async saveCompany(payload: CompanyRequest, uuid?: Company['uuid']) {
     const request = uuid

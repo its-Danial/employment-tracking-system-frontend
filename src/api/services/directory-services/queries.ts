@@ -1,7 +1,8 @@
 import { type MaybeRefOrGetter, toValue } from 'vue'
-import type { Agent, Company, Contract } from '@/shared/entities'
+import type { Agent, AgentPaymentRequest, Company, Contract, Payment } from '@/shared/entities'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import candidateQueryKeys from '../candidate-services/query-keys'
+import paymentQueryKeys from '../payment-services/query-keys'
 import queryKeys from './query-keys'
 import services from './services'
 import type {
@@ -42,6 +43,28 @@ export default {
       enabled: () => !!toValue(uuid),
     })
   },
+  useAgentAccount(uuid: MaybeRefOrGetter<Agent['uuid']>) {
+    return useQuery({
+      queryKey: queryKeys.agentAccount(uuid),
+      queryFn: ({ signal }) => services.fetchAgentAccount(toValue(uuid), signal),
+    })
+  },
+  useRecordAgentPayment() {
+    const afterSave = useAfterAgentPayment()
+    return useMutation({
+      mutationFn: ({ uuid, payload }: { uuid: Agent['uuid']; payload: AgentPaymentRequest }) =>
+        services.recordAgentPayment(uuid, payload),
+      onSuccess: (response, { uuid }) => afterSave(uuid, response),
+    })
+  },
+  useDeleteAgentPayment() {
+    const afterSave = useAfterAgentPayment()
+    return useMutation({
+      mutationFn: ({ uuid, paymentUuid }: { uuid: Agent['uuid']; paymentUuid: Payment['uuid'] }) =>
+        services.deleteAgentPayment(uuid, paymentUuid),
+      onSuccess: (response, { uuid }) => afterSave(uuid, response),
+    })
+  },
   useSaveAgent: () =>
     useSave(({ uuid, ...payload }: AgentRequest & { uuid?: Agent['uuid'] }) =>
       services.saveAgent(payload, uuid)
@@ -58,6 +81,23 @@ export default {
     ),
   useDeleteContract: () => useSave((uuid: Contract['uuid']) => services.deleteContract(uuid)),
 } as const
+
+/**
+ * The account comes back with the response. Agent lists, candidate ledgers, the payments
+ * page and the dashboard all show the same money, so they're refetched.
+ */
+function useAfterAgentPayment() {
+  const queryClient = useQueryClient()
+  return (
+    uuid: Agent['uuid'],
+    response: Awaited<ReturnType<typeof services.fetchAgentAccount>>
+  ) => {
+    queryClient.setQueryData(queryKeys.agentAccount(uuid), response)
+    queryClient.invalidateQueries({ queryKey: ['agents', 'list'] })
+    queryClient.invalidateQueries({ queryKey: paymentQueryKeys.all })
+    queryClient.invalidateQueries({ queryKey: candidateQueryKeys.dashboard() })
+  }
+}
 
 /**
  * Any change to agents, employers or contracts can show up elsewhere (filters, the visa

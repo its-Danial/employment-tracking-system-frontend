@@ -23,6 +23,7 @@ export enum RouteName {
   Payments = 'payments',
   Companies = 'companies',
   Agents = 'agents',
+  Agent = 'agent',
   Trades = 'trades',
   ActivityLog = 'activity-log',
 

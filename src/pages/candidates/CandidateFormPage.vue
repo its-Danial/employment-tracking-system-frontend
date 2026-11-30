@@ -10,9 +10,12 @@ import PageHeader from '@/components/PageHeader.vue'
 import FormField from '@/components/form/FormField.vue'
 import { useFormRules } from '@/composables/use-form-rules'
 import { getFieldErrors } from '@/lib/api-errors'
-import { fromApiDate, parsePickedDate, toApiDate } from '@/lib/utils'
+import { formatMoney, fromApiDate, parsePickedDate, toApiDate } from '@/lib/utils'
+import { BILLED_TO, type BilledTo } from '@/shared/candidate'
 import type { Candidate, CandidateRequest } from '@/shared/entities'
+import { PERMISSIONS } from '@/shared/permissions'
 import { useToastStore } from '@/stores/toast'
+import { useUserStore } from '@/stores/user'
 import { RouteName } from '@/types/router'
 import { ArrowLeftIcon } from '@heroicons/vue/24/outline'
 import type { FormSubmitEvent } from '@primevue/forms/form'
@@ -56,6 +59,7 @@ const initialValues = computed(() => {
     cnicNumber: c?.cnicNumber ?? '',
     phoneNumber: c?.phoneNumber ?? '',
     agentUuid: c?.agent?.uuid ?? null,
+    billedTo: (c?.billedTo ?? BILLED_TO.agent) as BilledTo,
     contractVisaUuid: c?.contractVisaUuid ?? null,
     notes: c?.notes ?? '',
   }
@@ -75,12 +79,30 @@ const resolver = computed(() =>
       notes: rules.optionalText(t('candidateForm.notes'), { max: 2000 }),
       // Not validated, but only fields in the schema are passed on to submit
       agentUuid: z.string().nullable().optional(),
+      billedTo: z.string().optional(),
       contractVisaUuid: z.string().nullable().optional(),
     })
   )
 )
 
 const agentOptions = computed(() => optionsRes.value?.data.agents ?? [])
+const billedToOptions = computed(() =>
+  [BILLED_TO.agent, BILLED_TO.candidate].map((value) => ({
+    value,
+    label: t(`candidateForm.billedToOption.${value}`),
+  }))
+)
+
+/**
+ * A new candidate billed to their agent can put the agent's agreed fee on the agent's
+ * account straight away. Picking another agent fills in that agent's fee.
+ */
+const canCharge = useUserStore().can(PERMISSIONS.payments.create)
+const chargeAgent = ref(true)
+const chargeAmount = ref<number | null>(null)
+function onAgentPicked(agentUuid: string | null) {
+  chargeAmount.value = agentOptions.value.find((a) => a.uuid === agentUuid)?.candidateFee ?? null
+}
 
 /**
  * Open visas grouped by employer. The candidate's current visa is kept in the list even when
@@ -123,8 +145,16 @@ async function handleSubmit(event: FormSubmitEvent) {
     cnicNumber: values.cnicNumber,
     phoneNumber: values.phoneNumber?.trim() || null,
     agentUuid: values.agentUuid ?? null,
+    billedTo: values.agentUuid ? values.billedTo : BILLED_TO.candidate,
     contractVisaUuid: values.contractVisaUuid ?? null,
     notes: values.notes?.trim() || null,
+  }
+  const billsAgent = !isEdit.value && !!values.agentUuid && values.billedTo === BILLED_TO.agent
+  if (canCharge && billsAgent && chargeAgent.value && chargeAmount.value) {
+    payload.agentCharge = {
+      amount: chargeAmount.value,
+      description: t('payments.descriptionPlaceholder'),
+    }
   }
   try {
     const { data } = isEdit.value
@@ -312,6 +342,7 @@ const backTo = computed(() =>
               show-clear
               filter
               fluid
+              @change="onAgentPicked($event.value)"
             />
           </FormField>
           <FormField
@@ -350,6 +381,56 @@ const backTo = computed(() =>
               </template>
             </Select>
           </FormField>
+        </div>
+        <!-- Most candidates are paid for by their agent, so that's the default -->
+        <div
+          v-if="$form.agentUuid?.value"
+          class="flex flex-col gap-4 rounded-lg bg-surface-50 p-4 dark:bg-surface-950"
+        >
+          <FormField
+            :label="t('candidateForm.billedTo')"
+            for="billedTo"
+            :hint="t('candidateForm.billedToHint')"
+            :server-error="serverErrors.billedTo"
+          >
+            <SelectButton
+              id="billedTo"
+              name="billedTo"
+              :options="billedToOptions"
+              option-label="label"
+              option-value="value"
+              :allow-empty="false"
+              class="w-full sm:w-fit"
+            />
+          </FormField>
+          <div
+            v-if="!isEdit && canCharge && $form.billedTo?.value === BILLED_TO.agent"
+            class="flex flex-wrap items-end gap-x-4 gap-y-3"
+          >
+            <label class="flex items-center gap-3 pb-2">
+              <ToggleSwitch v-model="chargeAgent" input-id="chargeAgent" />
+              {{ t('candidateForm.chargeAgentNow') }}
+            </label>
+            <FormField
+              v-if="chargeAgent"
+              :label="t('payments.amount')"
+              for="chargeAmount"
+              :hint="chargeAmount ? undefined : t('candidateForm.noAgreedFee')"
+              :server-error="serverErrors['agentCharge.amount']"
+              class="w-full sm:w-56"
+            >
+              <InputNumber
+                v-model="chargeAmount"
+                input-id="chargeAmount"
+                :min="1"
+                :max="10000000"
+                locale="en-PK"
+                :placeholder="formatMoney(0)"
+                dir="ltr"
+                fluid
+              />
+            </FormField>
+          </div>
         </div>
         <FormField
           :label="t('candidateForm.notes')"

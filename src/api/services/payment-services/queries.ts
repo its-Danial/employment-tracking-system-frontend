@@ -1,9 +1,10 @@
 import { type MaybeRefOrGetter, toValue } from 'vue'
 import type { Candidate, Payment, PaymentRequest } from '@/shared/entities'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+import candidateQueryKeys from '../candidate-services/query-keys'
 import queryKeys from './query-keys'
 import services from './services'
-import type { PaymentsQuery } from './types'
+import type { MoneyTrendsQuery, PaymentsQuery, PeriodQuery } from './types'
 
 export default {
   usePayments(params?: MaybeRefOrGetter<PaymentsQuery | undefined>) {
@@ -17,6 +18,20 @@ export default {
     return useQuery({
       queryKey: queryKeys.totals(params),
       queryFn: ({ signal }) => services.fetchTotals(toValue(params), signal),
+      placeholderData: keepPreviousData,
+    })
+  },
+  useTrends(params?: MaybeRefOrGetter<MoneyTrendsQuery | undefined>) {
+    return useQuery({
+      queryKey: queryKeys.trends(params),
+      queryFn: ({ signal }) => services.fetchTrends(toValue(params), signal),
+      placeholderData: keepPreviousData,
+    })
+  },
+  useCollectedByAgent(params?: MaybeRefOrGetter<PeriodQuery | undefined>) {
+    return useQuery({
+      queryKey: queryKeys.byAgent(params),
+      queryFn: ({ signal }) => services.fetchCollectedByAgent(toValue(params), signal),
       placeholderData: keepPreviousData,
     })
   },
@@ -53,12 +68,17 @@ export default {
   },
 } as const
 
-/** The ledger comes back with the response, everything else about money is refetched */
+/**
+ * The ledger comes back with the response, everything else about money is refetched,
+ * including agent accounts since a charge may have gone on one
+ */
 function useAfterSave() {
   const queryClient = useQueryClient()
   return (uuid: Candidate['uuid'], response: Awaited<ReturnType<typeof services.fetchLedger>>) => {
     queryClient.setQueryData(queryKeys.ledger(uuid), response)
     queryClient.invalidateQueries({ queryKey: [...queryKeys.all, 'list'] })
     queryClient.invalidateQueries({ queryKey: [...queryKeys.all, 'totals'] })
+    queryClient.invalidateQueries({ queryKey: ['agents'] })
+    queryClient.invalidateQueries({ queryKey: candidateQueryKeys.dashboard() })
   }
 }

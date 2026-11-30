@@ -89,6 +89,24 @@ export function formatRelativeTime(date: ISODateString | Date): string {
   return formatter.format(Math.round(seconds / size), unit)
 }
 
+/**
+ * A calendar day relative to today: "today", "yesterday", "5 days ago", "3 weeks ago".
+ * For `YYYY-MM-DD` dates, where `formatRelativeTime` would count hours since midnight.
+ */
+export function formatRelativeDay(date: ISODateString | Date): string {
+  const day = toDate(date)
+  const today = new Date()
+  const days = Math.round(
+    (new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime() -
+      new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) /
+      86_400_000
+  )
+  const formatter = new Intl.RelativeTimeFormat(currentDateLocale(), { numeric: 'auto' })
+  if (Math.abs(days) < 14) return formatter.format(days, 'day')
+  if (Math.abs(days) < 60) return formatter.format(Math.round(days / 7), 'week')
+  return formatter.format(Math.round(days / 30), 'month')
+}
+
 /** Whole years between a birth date and today */
 export function ageFrom(birthDate: ISODateString): number {
   const birth = toDate(birthDate)
@@ -131,6 +149,25 @@ export function parsePickedDate(value: unknown): Date | null {
   const date = new Date(year, month - 1, day)
   // Rejects days that roll over, like 31/02
   return date.getDate() === day && date.getMonth() === month - 1 ? date : null
+}
+
+/** Short money for chart axes, e.g. "Rs 3.5M" */
+export const formatMoneyCompact = (amount: number) =>
+  new Intl.NumberFormat(currentDateLocale(), {
+    style: 'currency',
+    currency: 'PKR',
+    currencyDisplay: 'narrowSymbol',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(amount)
+
+/** A `YYYY-MM` month, e.g. "Nov" or "Nov 2026" */
+export const formatMonth = (month: string, { withYear = false } = {}) => {
+  const [year, monthNumber] = month.split('-').map(Number)
+  return new Date(year!, monthNumber! - 1, 1).toLocaleDateString(currentDateLocale(), {
+    month: 'short',
+    year: withYear ? 'numeric' : undefined,
+  })
 }
 
 /** Whole rupees, e.g. "Rs 250,000" */

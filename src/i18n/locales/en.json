@@ -80,7 +80,8 @@
     "forgotPassword": "Forgot password",
     "resetPassword": "New password",
     "verifyEmail": "Confirm email",
-    "activityLog": "Activity log"
+    "activityLog": "Activity log",
+    "agent": "Agent"
   },
   "auth": {
     "welcomeBack": "Welcome back",
@@ -292,7 +293,14 @@
     "noActivity": "Updates to candidates show here.",
     "openStage": "See candidates at {stage}",
     "expiring": "Expiring documents",
-    "expiringHint": "Passport has less than 6 months left"
+    "expiringHint": "Passport has less than 6 months left",
+    "owedByAgents": "Owed by agents",
+    "agentsOverdue": "{amount} overdue | {amount} overdue from 1 agent | {amount} overdue across {count} agents",
+    "agentsUpToDate": "No agent is overdue",
+    "seeAgents": "See who owes what",
+    "collectedThisMonth": "Collected this month",
+    "lastMonth": "Last month",
+    "thisYear": "This year"
   },
   "candidates": {
     "subtitle": "Everyone you're processing, from registration to departure.",
@@ -398,7 +406,7 @@
     "contactInfo": "Contact details"
   },
   "agents": {
-    "subtitle": "Agents who bring candidates to you.",
+    "subtitle": "Agents who bring candidates to you, and what they owe.",
     "candidates": "No candidates | 1 candidate | {count} candidates",
     "departed": "{count} departed",
     "inactive": "Inactive",
@@ -411,7 +419,49 @@
     "email": "Email",
     "hireDate": "Working with us since",
     "notes": "Notes",
-    "active": "Active"
+    "active": "Active",
+    "candidateFee": "Agreed fee per candidate (Rs)",
+    "candidateFeeHint": "Filled in when you charge the agent for a candidate",
+    "paymentTerms": "Pays within",
+    "paymentTermsHint": "Days after a charge before it's overdue",
+    "days": "days",
+    "sort": {
+      "name": "Name",
+      "overdue": "Most overdue",
+      "balance": "Owes the most"
+    },
+    "owes": "Owes",
+    "inCredit": "In credit",
+    "overdueAmount": "{amount} overdue",
+    "lastPaid": "Last paid {amount}, {when}",
+    "noPaymentsYet": "No payments yet",
+    "notFound": "This agent doesn't exist or was deleted.",
+    "paysWithin": "Pays on the day | Pays within 1 day | Pays within {count} days",
+    "feePerCandidate": "{amount} per candidate",
+    "recordPayment": "Record payment",
+    "overdue": "Overdue",
+    "nothingOverdue": "Nothing overdue",
+    "lastPayment": "Last payment",
+    "entry": "Entry",
+    "amountAndBalance": "Amount, balance after",
+    "showAllEntries": "Show all {count} entries",
+    "emptyStatement": "Nothing on this account yet. Add a charge when the agent brings a candidate, then record their payments as they come in.",
+    "noContract": "Not placed on a contract yet",
+    "paidOf": "{paid} paid of {charged}",
+    "noCharges": "No charges for this agent's candidates yet.",
+    "aging": {
+      "notDue": "Not due yet",
+      "days1To30": "1 to 30 days late",
+      "days31To60": "31 to 60 days late",
+      "over60": "Over 60 days late"
+    },
+    "tabs": {
+      "contracts": "Contracts",
+      "candidates": "Candidates",
+      "statement": "Statement",
+      "monthly": "Monthly"
+    },
+    "paidThisMonth": "Paid {amount} this month"
   },
   "candidateForm": {
     "newSubtitle": "Enter the details as they appear on the passport and CNIC.",
@@ -436,7 +486,15 @@
     "created": "{name} added",
     "saved": "Changes saved",
     "passportExpiryDate": "Passport expiry date",
-    "passportExpiryHint": "Saudi Arabia needs at least 6 months left."
+    "passportExpiryHint": "Saudi Arabia needs at least 6 months left.",
+    "billedTo": "Who pays us",
+    "billedToHint": "With the agent, charges go on the agent's account and the agent pays them.",
+    "billedToOption": {
+      "agent": "The agent",
+      "candidate": "The candidate"
+    },
+    "chargeAgentNow": "Charge the agent now",
+    "noAgreedFee": "This agent has no agreed fee, type the amount"
   },
   "steps": {
     "title": "Next step",
@@ -509,7 +567,7 @@
     "deleteItem": "this document"
   },
   "payments": {
-    "subtitle": "Money received from candidates, what they were charged and what's still owed.",
+    "subtitle": "Money received from agents and candidates, what they were charged and what's still owed.",
     "kind": {
       "charge": "Charge",
       "payment": "Payment",
@@ -549,7 +607,48 @@
     "emptyFiltered": "Nothing matches these filters.",
     "deleteItem": "this entry",
     "remove": "Remove entry",
-    "by": "by {name}"
+    "by": "by {name}",
+    "status": {
+      "paid": "Paid",
+      "not_due": "Not due yet",
+      "overdue": "Overdue"
+    },
+    "forCandidate": "For candidate",
+    "noCandidate": "Not for one candidate",
+    "dueOn": "Due date",
+    "dueBeforeCharge": "The due date can't be before the charge date",
+    "dueByTerms": "Due on the day of the charge, the agent's terms | Due 1 day after the charge, the agent's terms | Due {count} days after the charge, the agent's terms",
+    "balanceAfter": "Balance after",
+    "billedToAgent": "billed to {name}",
+    "due": "due {date}",
+    "agentStillOwes": "Agent still owes",
+    "coveredByAgent": "Paid by agent",
+    "addCharge": "Add charge",
+    "billedTo": "Billed to",
+    "emptyAgentBilled": "No charges yet. A charge added here goes on the agent's account.",
+    "agentPaysHint": "{name} pays on their own account. Their payments clear the oldest charges first.",
+    "anyAgent": "Any agent",
+    "agentAccount": "Agent account",
+    "period": {
+      "all": "All time",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year",
+      "custom": "Pick dates"
+    },
+    "tabs": {
+      "entries": "Entries",
+      "monthly": "Monthly",
+      "agents": "By agent"
+    },
+    "collected": "Collected",
+    "month": "Month",
+    "collectedPerMonth": "Collected per month",
+    "collectedInRange": "{amount} in the last {count} months",
+    "overduePerMonth": "Overdue at month end",
+    "overdueLatest": "{amount} overdue now",
+    "paidDirectly": "Paid directly by candidates",
+    "nothingCollected": "No money collected in this period."
   },
   "team": {
     "subtitle": "People who can log in to your company, and what they can do.",
@@ -651,6 +750,10 @@
         "company_created": "created the company",
         "company_updated": "changed the company settings",
         "sample_data_reset": "reset the sample data"
+      },
+      "agent_payment": {
+        "created": "recorded money on the account of {record}",
+        "deleted": "removed an entry from the account of {record}"
       }
     },
     "platformAdmin": "Platform admin",

@@ -97,6 +97,15 @@ const router = createRouter({
           meta: { titleKey: 'agents', permission: PERMISSIONS.agents.view },
         },
         {
+          path: 'agents/:uuid',
+          name: RouteName.Agent,
+          component: () => import('@/pages/AgentPage.vue'),
+          meta: {
+            titleKey: 'agent',
+            permission: [PERMISSIONS.agents.view, PERMISSIONS.payments.view],
+          },
+        },
+        {
           path: 'trades',
           name: RouteName.Trades,
           component: () => import('@/pages/TradesPage.vue'),

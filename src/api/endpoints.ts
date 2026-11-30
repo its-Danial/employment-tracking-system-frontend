@@ -1,4 +1,4 @@
-import type { Candidate, CandidateDocument, Payment, Trade } from '@/shared/entities'
+import type { Agent, Candidate, CandidateDocument, Payment, Trade } from '@/shared/entities'
 import type { PlatformTenant } from '@/shared/platform'
 
 export default {
@@ -34,9 +34,15 @@ export default {
     `candidates/${uuid}/payments/${paymentUuid}`,
   PAYMENTS: 'payments',
   PAYMENT_TOTALS: 'payments/totals',
+  PAYMENT_TRENDS: 'payments/trends',
+  PAYMENTS_BY_AGENT: 'payments/by-agent',
   COMPANIES: 'companies',
   CONTRACTS: 'contracts',
   AGENTS: 'agents',
+  AGENT_ACCOUNT: (uuid: Agent['uuid']) => `agents/${uuid}/account`,
+  AGENT_PAYMENTS: (uuid: Agent['uuid']) => `agents/${uuid}/payments`,
+  AGENT_PAYMENT: (uuid: Agent['uuid'], paymentUuid: Payment['uuid']) =>
+    `agents/${uuid}/payments/${paymentUuid}`,
   // Activity log
   AUDIT_LOGS: 'audit-logs',
   // PLATFORM (managing companies)

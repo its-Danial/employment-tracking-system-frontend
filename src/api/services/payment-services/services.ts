@@ -3,6 +3,10 @@ import endpoints from '@/api/endpoints'
 import type { Candidate, Payment, PaymentRequest } from '@/shared/entities'
 import type {
   CandidateLedgerResponse,
+  CollectedByAgentResponse,
+  MoneyTrendsQuery,
+  MoneyTrendsResponse,
+  PeriodQuery,
   PaymentTotalsResponse,
   PaymentsQuery,
   PaymentsResponse,
@@ -23,6 +27,14 @@ export default {
     } = params ?? {}
     return (
       await api.get<PaymentTotalsResponse>(endpoints.PAYMENT_TOTALS, { params: filters, signal })
+    ).data
+  },
+  async fetchTrends(params?: MoneyTrendsQuery, signal?: AbortSignal) {
+    return (await api.get<MoneyTrendsResponse>(endpoints.PAYMENT_TRENDS, { params, signal })).data
+  },
+  async fetchCollectedByAgent(params?: PeriodQuery, signal?: AbortSignal) {
+    return (
+      await api.get<CollectedByAgentResponse>(endpoints.PAYMENTS_BY_AGENT, { params, signal })
     ).data
   },
   async fetchLedger(uuid: Candidate['uuid'], signal?: AbortSignal) {

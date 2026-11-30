@@ -1,4 +1,5 @@
 import type { MaybeRefOrGetter } from 'vue'
+import type { Agent } from '@/shared/entities'
 import type { AgentsQuery, CompaniesQuery, ContractsQuery } from './types'
 
 export default {
@@ -8,4 +9,5 @@ export default {
     ['contracts', 'list', params] as const,
   agents: (params?: MaybeRefOrGetter<AgentsQuery | undefined>) =>
     ['agents', 'list', params] as const,
+  agentAccount: (uuid: MaybeRefOrGetter<Agent['uuid']>) => ['agents', 'account', uuid] as const,
 } as const
