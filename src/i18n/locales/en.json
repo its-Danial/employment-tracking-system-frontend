@@ -54,7 +54,8 @@
     "people": "People",
     "setup": "Setup",
     "payments": "Payments",
-    "team": "Team"
+    "team": "Team",
+    "activityLog": "Activity log"
   },
   "pageTitles": {
     "login": "Log in",
@@ -78,7 +79,8 @@
     "editContract": "Edit contract",
     "forgotPassword": "Forgot password",
     "resetPassword": "New password",
-    "verifyEmail": "Confirm email"
+    "verifyEmail": "Confirm email",
+    "activityLog": "Activity log"
   },
   "auth": {
     "welcomeBack": "Welcome back",
@@ -114,7 +116,11 @@
     "checkEmailHint": "We sent a link to {email}. Click it to confirm your email and log in. It works for 24 hours.",
     "resendLink": "Send the link again",
     "linkResent": "Link sent again. Check your inbox and spam folder.",
-    "notVerified": "Confirm your email to log in. Lost the email?"
+    "notVerified": "Confirm your email to log in. Lost the email?",
+    "signOutOthers": "Sign out other devices",
+    "signOutOthersTitle": "Sign out other devices?",
+    "signOutOthersMessage": "Every other computer and phone you're logged in on will be signed out. You stay logged in here.",
+    "signedOutOthers": "Other devices signed out"
   },
   "validation": {
     "required": "{field} is required",
@@ -564,6 +570,102 @@
     "you": "You",
     "added": "{name} added",
     "deleteItem": "{name}",
-    "empty": "No users yet."
+    "empty": "No users yet.",
+    "signOut": "Sign out",
+    "signOutAll": "Sign everyone out",
+    "signOutTitle": "Sign out?",
+    "signOutMessage": "{name} will be signed out on every device and has to log in again.",
+    "signOutAllMessage": "Everyone in the company except you will be signed out on every device and has to log in again.",
+    "signedOut": "Signed out",
+    "viewActivity": "Activity"
+  },
+  "audit": {
+    "subtitle": "Who did what, and when. Entries can't be changed or deleted.",
+    "who": "Who",
+    "what": "What",
+    "anyone": "Anyone",
+    "anyAction": "Any action",
+    "dates": "Dates",
+    "thisRecord": "This record",
+    "unknownUser": "Unknown email",
+    "deletedRecord": "a deleted record",
+    "empty": "Nothing recorded yet.",
+    "emptyFiltered": "Nothing matches these filters.",
+    "actions": {
+      "auth": {
+        "login": "logged in",
+        "login_failed": "couldn't log in, wrong email or password",
+        "logout": "logged out",
+        "signed_out_others": "signed out their other devices",
+        "password_reset": "reset their password"
+      },
+      "candidate": {
+        "viewed": "viewed {record}",
+        "created": "added {record}",
+        "updated": "edited {record}",
+        "step_recorded": "recorded a step for {record}",
+        "searched": "searched by passport or CNIC number"
+      },
+      "document": {
+        "uploaded": "uploaded a document for {record}",
+        "downloaded": "downloaded a document of {record}",
+        "deleted": "deleted a document of {record}"
+      },
+      "payment": {
+        "created": "recorded a payment for {record}",
+        "deleted": "deleted a payment of {record}"
+      },
+      "contract": {
+        "created": "added contract {record}",
+        "updated": "edited contract {record}",
+        "deleted": "deleted contract {record}"
+      },
+      "company": {
+        "created": "added employer {record}",
+        "updated": "edited employer {record}",
+        "deleted": "deleted employer {record}"
+      },
+      "agent": {
+        "created": "added agent {record}",
+        "updated": "edited agent {record}",
+        "deleted": "deleted agent {record}"
+      },
+      "trade": {
+        "created": "added trade {record}",
+        "updated": "edited trade {record}",
+        "deleted": "deleted trade {record}"
+      },
+      "user": {
+        "created": "added {record} to the team",
+        "updated": "edited the account of {record}",
+        "deleted": "removed {record} from the team",
+        "signed_out": "signed {record} out"
+      },
+      "team": {
+        "signed_out_all": "signed everyone out"
+      },
+      "audit": {
+        "viewed": "opened the activity log"
+      },
+      "platform": {
+        "company_created": "created the company",
+        "company_updated": "changed the company settings",
+        "sample_data_reset": "reset the sample data"
+      }
+    },
+    "platformAdmin": "Platform admin",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "groups": {
+      "auth": "Sign-ins",
+      "candidates": "Candidates",
+      "contracts": "Contracts",
+      "companies": "Employers",
+      "agents": "Agents",
+      "trades": "Trades",
+      "team": "Team",
+      "other": "Other"
+    },
+    "times": "{count} times"
   }
 }

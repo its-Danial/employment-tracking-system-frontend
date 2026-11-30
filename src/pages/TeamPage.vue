@@ -19,6 +19,8 @@ const { user } = storeToRefs(userStore)
       :can-create="userStore.can(PERMISSIONS.users.create)"
       :can-update="userStore.can(PERMISSIONS.users.update)"
       :can-delete="userStore.can(PERMISSIONS.users.delete)"
+      :can-sign-out="userStore.can(PERMISSIONS.users.update)"
+      :can-view-activity="userStore.can(PERMISSIONS.audit.view)"
       :current-user-uuid="user?.uuid"
     />
   </div>

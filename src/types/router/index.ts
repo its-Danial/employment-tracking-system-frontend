@@ -24,6 +24,7 @@ export enum RouteName {
   Companies = 'companies',
   Agents = 'agents',
   Trades = 'trades',
+  ActivityLog = 'activity-log',
 
   // Platform admin (hidden, not in any menu)
   Platform = 'platform',

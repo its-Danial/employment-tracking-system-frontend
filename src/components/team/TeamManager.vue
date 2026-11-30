@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { z } from 'zod'
@@ -13,6 +14,7 @@ import { useFormRules } from '@/composables/use-form-rules'
 import type { User } from '@/shared/entities'
 import type { UUID } from '@/shared/utils'
 import { useToastStore } from '@/stores/toast'
+import { RouteName } from '@/types/router'
 
 /**
  * A company's users: list, add, edit (role, active, new password) and delete. Used by the
@@ -24,12 +26,18 @@ const {
   canCreate = true,
   canUpdate = true,
   canDelete = true,
+  canSignOut = false,
+  canViewActivity = false,
   currentUserUuid,
 } = defineProps<{
   scope: TeamScope
   canCreate?: boolean
   canUpdate?: boolean
   canDelete?: boolean
+  /** Own company only, the platform page can't sign users out */
+  canSignOut?: boolean
+  /** Links each user to their entries in the activity log */
+  canViewActivity?: boolean
   /** Marked "You" in the list */
   currentUserUuid?: UUID
 }>()
@@ -38,11 +46,14 @@ const { t } = useI18n()
 const rules = useFormRules()
 const toast = useToastStore()
 const confirmDelete = useConfirmDelete()
+const confirm = useConfirm()
 
 const { data: usersRes, isLoading } = teamQueries.useUsers(() => scope)
 const { data: rolesRes } = teamQueries.useRoles(() => scope)
 const saveUser = teamQueries.useSaveUser(() => scope)
 const deleteUser = teamQueries.useDeleteUser(() => scope)
+const signOutUser = teamQueries.useSignOutUser()
+const signOutEveryone = teamQueries.useSignOutEveryone()
 
 // "No role" is a real choice. Select shows a null value as empty, so it's also the placeholder.
 const roleOptions = computed(() => [
@@ -104,6 +115,31 @@ async function submit() {
   }
 }
 
+/** Asks first, then runs `action`. The API error toast explains any failure. */
+const confirmSignOut = (message: string, action: () => Promise<void>) =>
+  confirm.require({
+    header: t('team.signOutTitle'),
+    message,
+    rejectProps: { label: t('common.cancel'), severity: 'secondary', outlined: true },
+    acceptProps: { label: t('team.signOut'), severity: 'danger' },
+    defaultFocus: 'reject',
+    accept: async () => {
+      try {
+        await action()
+        toast.success(t('team.signedOut'))
+      } catch {
+        // The API error toast already explains what went wrong
+      }
+    },
+  })
+
+const signOut = (user: User) =>
+  confirmSignOut(t('team.signOutMessage', { name: user.fullName ?? user.email }), () =>
+    signOutUser.mutateAsync(user.uuid)
+  )
+const signOutAll = () =>
+  confirmSignOut(t('team.signOutAllMessage'), () => signOutEveryone.mutateAsync())
+
 const remove = (user: User) =>
   confirmDelete({
     itemName: user.fullName ?? user.email,
@@ -116,8 +152,17 @@ const remove = (user: User) =>
 
 <template>
   <div class="flex flex-col gap-4">
-    <div v-if="canCreate" class="flex justify-end">
-      <Button :label="t('team.add')" @click="openForm()">
+    <div v-if="canCreate || canSignOut" class="flex justify-end gap-2">
+      <Button
+        v-if="canSignOut"
+        :label="t('team.signOutAll')"
+        severity="secondary"
+        variant="outlined"
+        @click="signOutAll"
+      >
+        <template #icon><ArrowRightStartOnRectangleIcon /></template>
+      </Button>
+      <Button v-if="canCreate" :label="t('team.add')" @click="openForm()">
         <template #icon><PlusIcon /></template>
       </Button>
     </div>
@@ -153,6 +198,29 @@ const remove = (user: User) =>
           <span class="hidden text-sm sm:block">{{ user.role?.name ?? t('nav.noRole') }}</span>
           <Tag v-if="!user.isActive" :value="t('team.inactive')" severity="secondary" />
           <div class="flex shrink-0">
+            <Button
+              v-if="canViewActivity"
+              :title="t('team.viewActivity')"
+              as="router-link"
+              :to="{ name: RouteName.ActivityLog, query: { userUuid: user.uuid } }"
+              variant="text"
+              severity="secondary"
+              size="small"
+              :aria-label="`${t('team.viewActivity')}: ${user.fullName ?? user.email}`"
+            >
+              <template #icon><ClipboardDocumentListIcon /></template>
+            </Button>
+            <Button
+              v-if="canSignOut && user.isActive && user.uuid !== currentUserUuid"
+              :title="t('team.signOut')"
+              variant="text"
+              severity="secondary"
+              size="small"
+              :aria-label="`${t('team.signOut')}: ${user.fullName ?? user.email}`"
+              @click="signOut(user)"
+            >
+              <template #icon><ArrowRightStartOnRectangleIcon class="rtl:-scale-x-100" /></template>
+            </Button>
             <Button
               v-if="canUpdate"
               variant="text"

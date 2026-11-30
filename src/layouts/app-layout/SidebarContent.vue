@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import type { MenuItem } from 'primevue/menuitem'
+import { useConfirm } from 'primevue/useconfirm'
 import { type Component, computed, markRaw, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import authServices from '@/api/services/auth-services'
 import CompanyMark from '@/components/CompanyMark.vue'
 import GuillochePattern from '@/components/GuillochePattern.vue'
 import { initialsOf } from '@/lib/utils'
 import { sidebarLinks } from '@/router/links/navigation-links'
 import { useTenantStore } from '@/stores/tenant'
+import { useToastStore } from '@/stores/toast'
 import { useUserStore } from '@/stores/user'
-import { ArrowRightStartOnRectangleIcon } from '@heroicons/vue/24/outline'
+import { ArrowRightStartOnRectangleIcon, ComputerDesktopIcon } from '@heroicons/vue/24/outline'
 
 const { isSideBarOpen } = defineProps<{ isSideBarOpen: boolean }>()
 
@@ -31,8 +34,34 @@ const visibleLinks = computed(() =>
     }))
 )
 
+const confirm = useConfirm()
+const toast = useToastStore()
+
+/** e.g. after logging in on a shared or lost computer */
+const signOutOtherDevices = () =>
+  confirm.require({
+    header: t('auth.signOutOthersTitle'),
+    message: t('auth.signOutOthersMessage'),
+    rejectProps: { label: t('common.cancel'), severity: 'secondary', outlined: true },
+    acceptProps: { label: t('auth.signOutOthers') },
+    defaultFocus: 'reject',
+    accept: async () => {
+      try {
+        await authServices.logoutOthers()
+        toast.success(t('auth.signedOutOthers'))
+      } catch {
+        // The API error toast already explains what went wrong
+      }
+    },
+  })
+
 const userMenuRef = useTemplateRef('userMenuRef')
 const userMenuItems = computed<(MenuItem & { iconComponent?: Component })[]>(() => [
+  {
+    label: t('auth.signOutOthers'),
+    iconComponent: markRaw(ComputerDesktopIcon),
+    command: signOutOtherDevices,
+  },
   {
     label: t('common.logout'),
     iconComponent: markRaw(ArrowRightStartOnRectangleIcon),

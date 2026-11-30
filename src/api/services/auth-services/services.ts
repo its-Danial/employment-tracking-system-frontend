@@ -35,6 +35,10 @@ export default {
       await api.post<LoginUserResponse>(endpoints.LOGIN, payload, { attachAccessToken: false })
     ).data
   },
+  /** Signs out every other device, this one stays logged in */
+  async logoutOthers() {
+    await api.post(endpoints.LOGOUT_OTHERS)
+  },
   async me() {
     return (await api.get<CurrentUserResponse>(endpoints.ME)).data
   },

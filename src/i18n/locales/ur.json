@@ -54,7 +54,8 @@
     "people": "لوگ",
     "setup": "سیٹ اپ",
     "payments": "ادائیگیاں",
-    "team": "ٹیم"
+    "team": "ٹیم",
+    "activityLog": "سرگرمی کا ریکارڈ"
   },
   "pageTitles": {
     "login": "لاگ ان",
@@ -78,7 +79,8 @@
     "editContract": "معاہدہ تبدیل کریں",
     "forgotPassword": "پاس ورڈ بھول گئے",
     "resetPassword": "نیا پاس ورڈ",
-    "verifyEmail": "ای میل کی تصدیق"
+    "verifyEmail": "ای میل کی تصدیق",
+    "activityLog": "سرگرمی کا ریکارڈ"
   },
   "auth": {
     "welcomeBack": "خوش آمدید",
@@ -114,7 +116,11 @@
     "checkEmailHint": "ہم نے {email} پر ایک لنک بھیجا ہے۔ ای میل کی تصدیق اور لاگ ان کے لیے اس پر کلک کریں۔ یہ 24 گھنٹے تک چلے گا۔",
     "resendLink": "لنک دوبارہ بھیجیں",
     "linkResent": "لنک دوبارہ بھیج دیا گیا۔ ان باکس اور سپیم فولڈر دیکھیں۔",
-    "notVerified": "لاگ ان کے لیے اپنی ای میل کی تصدیق کریں۔ ای میل نہیں ملی؟"
+    "notVerified": "لاگ ان کے لیے اپنی ای میل کی تصدیق کریں۔ ای میل نہیں ملی؟",
+    "signOutOthers": "دوسرے آلات سے سائن آؤٹ کریں",
+    "signOutOthersTitle": "دوسرے آلات سے سائن آؤٹ کریں؟",
+    "signOutOthersMessage": "جن دوسرے کمپیوٹرز اور فونز پر آپ لاگ اِن ہیں، وہاں سے سائن آؤٹ ہو جائیں گے۔ یہاں آپ لاگ اِن رہیں گے۔",
+    "signedOutOthers": "دوسرے آلات سے سائن آؤٹ ہو گیا"
   },
   "validation": {
     "required": "{field} درکار ہے",
@@ -564,6 +570,102 @@
     "you": "آپ",
     "added": "{name} شامل ہو گیا",
     "deleteItem": "{name}",
-    "empty": "ابھی کوئی صارف نہیں۔"
+    "empty": "ابھی کوئی صارف نہیں۔",
+    "signOut": "سائن آؤٹ",
+    "signOutAll": "سب کو سائن آؤٹ کریں",
+    "signOutTitle": "سائن آؤٹ کریں؟",
+    "signOutMessage": "{name} ہر آلے سے سائن آؤٹ ہو جائیں گے اور انہیں دوبارہ لاگ اِن کرنا ہوگا۔",
+    "signOutAllMessage": "آپ کے علاوہ کمپنی کا ہر فرد ہر آلے سے سائن آؤٹ ہو جائے گا اور اسے دوبارہ لاگ اِن کرنا ہوگا۔",
+    "signedOut": "سائن آؤٹ ہو گیا",
+    "viewActivity": "سرگرمی"
+  },
+  "audit": {
+    "subtitle": "کس نے کیا کیا، اور کب۔ اندراجات بدلے یا مٹائے نہیں جا سکتے۔",
+    "who": "کون",
+    "what": "کیا",
+    "anyone": "کوئی بھی",
+    "anyAction": "کوئی بھی کام",
+    "dates": "تاریخیں",
+    "thisRecord": "یہ ریکارڈ",
+    "unknownUser": "نامعلوم ای میل",
+    "deletedRecord": "ایک مٹایا گیا ریکارڈ",
+    "empty": "ابھی کچھ ریکارڈ نہیں ہوا۔",
+    "emptyFiltered": "ان فلٹرز سے کچھ نہیں ملا۔",
+    "actions": {
+      "auth": {
+        "login": "نے لاگ اِن کیا",
+        "login_failed": "لاگ اِن نہ کر سکے، ای میل یا پاس ورڈ غلط تھا",
+        "logout": "نے لاگ آؤٹ کیا",
+        "signed_out_others": "نے دوسرے آلات سے سائن آؤٹ کیا",
+        "password_reset": "نے اپنا پاس ورڈ بدلا"
+      },
+      "candidate": {
+        "viewed": "نے {record} کو دیکھا",
+        "created": "نے {record} کو شامل کیا",
+        "updated": "نے {record} میں تبدیلی کی",
+        "step_recorded": "نے {record} کا مرحلہ درج کیا",
+        "searched": "نے پاسپورٹ یا شناختی کارڈ نمبر سے تلاش کی"
+      },
+      "document": {
+        "uploaded": "نے {record} کی دستاویز اپ لوڈ کی",
+        "downloaded": "نے {record} کی دستاویز ڈاؤن لوڈ کی",
+        "deleted": "نے {record} کی دستاویز مٹائی"
+      },
+      "payment": {
+        "created": "نے {record} کی ادائیگی درج کی",
+        "deleted": "نے {record} کی ادائیگی مٹائی"
+      },
+      "contract": {
+        "created": "نے معاہدہ {record} شامل کیا",
+        "updated": "نے معاہدہ {record} میں تبدیلی کی",
+        "deleted": "نے معاہدہ {record} مٹایا"
+      },
+      "company": {
+        "created": "نے آجر {record} شامل کیا",
+        "updated": "نے آجر {record} میں تبدیلی کی",
+        "deleted": "نے آجر {record} مٹایا"
+      },
+      "agent": {
+        "created": "نے ایجنٹ {record} شامل کیا",
+        "updated": "نے ایجنٹ {record} میں تبدیلی کی",
+        "deleted": "نے ایجنٹ {record} مٹایا"
+      },
+      "trade": {
+        "created": "نے پیشہ {record} شامل کیا",
+        "updated": "نے پیشہ {record} میں تبدیلی کی",
+        "deleted": "نے پیشہ {record} مٹایا"
+      },
+      "user": {
+        "created": "نے {record} کو ٹیم میں شامل کیا",
+        "updated": "نے {record} کے اکاؤنٹ میں تبدیلی کی",
+        "deleted": "نے {record} کو ٹیم سے ہٹایا",
+        "signed_out": "نے {record} کو سائن آؤٹ کیا"
+      },
+      "team": {
+        "signed_out_all": "نے سب کو سائن آؤٹ کیا"
+      },
+      "audit": {
+        "viewed": "نے سرگرمی کا ریکارڈ کھولا"
+      },
+      "platform": {
+        "company_created": "نے کمپنی بنائی",
+        "company_updated": "نے کمپنی کی ترتیبات بدلیں",
+        "sample_data_reset": "نے نمونہ ڈیٹا دوبارہ ترتیب دیا"
+      }
+    },
+    "platformAdmin": "پلیٹ فارم ایڈمن",
+    "today": "آج",
+    "yesterday": "کل",
+    "groups": {
+      "auth": "لاگ اِن",
+      "candidates": "امیدوار",
+      "contracts": "معاہدے",
+      "companies": "آجر",
+      "agents": "ایجنٹ",
+      "trades": "پیشے",
+      "team": "ٹیم",
+      "other": "دیگر"
+    },
+    "times": "{count} بار"
   }
 }

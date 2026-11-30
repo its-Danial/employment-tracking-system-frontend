@@ -40,4 +40,12 @@ export default {
   async deleteUser(scope: TeamScope, uuid: User['uuid']) {
     await api.delete(`${base(scope)}/${uuid}`, config(scope))
   },
+  /** Own company only: signs the user out on every device */
+  async signOutUser(uuid: User['uuid']) {
+    await api.post(`users/${uuid}/sign-out`)
+  },
+  /** Own company only: signs out every user except the one asking */
+  async signOutEveryone() {
+    await api.post('users/sign-out-all')
+  },
 }

@@ -73,6 +73,12 @@ const router = createRouter({
           meta: { titleKey: 'team', permission: PERMISSIONS.users.view },
         },
         {
+          path: 'activity',
+          name: RouteName.ActivityLog,
+          component: () => import('@/pages/ActivityLogPage.vue'),
+          meta: { titleKey: 'activityLog', permission: PERMISSIONS.audit.view },
+        },
+        {
           path: 'contracts',
           name: RouteName.Contracts,
           component: () => import('@/pages/ContractsPage.vue'),

@@ -6,6 +6,7 @@ export default {
   REGISTER: 'auth/register',
   LOGIN: 'auth/login',
   LOGOUT: 'auth/logout',
+  LOGOUT_OTHERS: 'auth/logout-others',
   ME: 'auth/me',
   FORGOT_PASSWORD: 'auth/forgot-password',
   RESET_PASSWORD: 'auth/reset-password',
@@ -36,6 +37,8 @@ export default {
   COMPANIES: 'companies',
   CONTRACTS: 'contracts',
   AGENTS: 'agents',
+  // Activity log
+  AUDIT_LOGS: 'audit-logs',
   // PLATFORM (managing companies)
   PLATFORM_TENANTS: 'platform/tenants',
   PLATFORM_TENANT: (uuid: PlatformTenant['uuid']) => `platform/tenants/${uuid}`,

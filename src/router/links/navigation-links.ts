@@ -5,6 +5,7 @@ import type { NavLink } from '@/types/router/navigation-links'
 import {
   BanknotesIcon,
   BuildingOffice2Icon,
+  ClipboardDocumentListIcon,
   DocumentTextIcon,
   IdentificationIcon,
   Squares2X2Icon,
@@ -63,5 +64,11 @@ export const sidebarLinks: NavLink[] = [
     to: { name: RouteName.Team },
     permission: PERMISSIONS.users.view,
     startsGroup: true,
+  },
+  {
+    icon: markRaw(ClipboardDocumentListIcon),
+    labelKey: 'activityLog',
+    to: { name: RouteName.ActivityLog },
+    permission: PERMISSIONS.audit.view,
   },
 ]

@@ -11,10 +11,14 @@ export const teamQueryKeys = {
 }
 
 export default {
-  useUsers(scope: MaybeRefOrGetter<TeamScope>) {
+  useUsers(
+    scope: MaybeRefOrGetter<TeamScope>,
+    { enabled = true }: { enabled?: MaybeRefOrGetter<boolean> } = {}
+  ) {
     return useQuery({
       queryKey: computed(() => teamQueryKeys.users(toValue(scope))),
       queryFn: () => services.fetchUsers(toValue(scope)),
+      enabled: () => toValue(enabled),
     })
   },
   useRoles(scope: MaybeRefOrGetter<TeamScope>) {
@@ -42,5 +46,11 @@ export default {
       onSuccess: () =>
         queryClient.invalidateQueries({ queryKey: teamQueryKeys.users(toValue(scope)) }),
     })
+  },
+  useSignOutUser() {
+    return useMutation({ mutationFn: (uuid: User['uuid']) => services.signOutUser(uuid) })
+  },
+  useSignOutEveryone() {
+    return useMutation({ mutationFn: () => services.signOutEveryone() })
   },
 } as const

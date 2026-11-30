@@ -39,6 +39,33 @@ export const formatBackendDateForDisplay = (date: ISODateString | Date): string 
 }
 
 /**
+ * Date and time in the current language, e.g. "Mar 10, 2025, 14:05"
+ */
+export const formatDateTime = (date: ISODateString | Date): string =>
+  toDate(date).toLocaleString(currentDateLocale(), {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+
+/** Hours and minutes in the current language, e.g. "2:05 PM" */
+export const formatTime = (date: ISODateString | Date): string =>
+  toDate(date).toLocaleTimeString(currentDateLocale(), { hour: 'numeric', minute: '2-digit' })
+
+/** A day heading, e.g. "Thursday, 28 November", with the year when it isn't this year */
+export function formatDayHeading(date: ISODateString | Date): string {
+  const day = toDate(date)
+  return day.toLocaleDateString(currentDateLocale(), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: day.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
+  })
+}
+
+/**
  * Day and month only, for dates in the near past or future, e.g. "Mar 10"
  */
 export const formatShortDate = (date: ISODateString | Date): string =>

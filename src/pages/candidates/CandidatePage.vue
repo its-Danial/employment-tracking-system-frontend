@@ -98,6 +98,17 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
         <PassportDataPage :candidate>
           <template #actions>
             <StageStamp :candidate class="text-base!" />
+            <AccessControl :permission="PERMISSIONS.audit.view">
+              <Button
+                as="router-link"
+                :to="{ name: RouteName.ActivityLog, query: { subjectUuid: candidate.uuid } }"
+                :label="t('nav.activityLog')"
+                severity="secondary"
+                variant="outlined"
+              >
+                <template #icon><ClipboardDocumentListIcon /></template>
+              </Button>
+            </AccessControl>
             <AccessControl :permission="PERMISSIONS.candidates.update">
               <Button
                 as="router-link"
