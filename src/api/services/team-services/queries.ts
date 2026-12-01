@@ -1,4 +1,5 @@
 import { type MaybeRefOrGetter, computed, toValue } from 'vue'
+import i18n from '@/i18n'
 import type { CreateUserRequest, UpdateUserRequest, User } from '@/shared/entities'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import services, { type TeamScope } from './services'
@@ -8,6 +9,8 @@ export const teamQueryKeys = {
   all: ['team'] as const,
   users: (scope: TeamScope) => ['team', scopeKey(scope), 'users'] as const,
   roles: (scope: TeamScope) => ['team', scopeKey(scope), 'roles'] as const,
+  /** Role descriptions come translated from the API, so each language is cached apart */
+  rolesIn: (scope: TeamScope, locale: string) => [...teamQueryKeys.roles(scope), locale] as const,
 }
 
 export default {
@@ -23,7 +26,7 @@ export default {
   },
   useRoles(scope: MaybeRefOrGetter<TeamScope>) {
     return useQuery({
-      queryKey: computed(() => teamQueryKeys.roles(toValue(scope))),
+      queryKey: computed(() => teamQueryKeys.rolesIn(toValue(scope), i18n.global.locale.value)),
       queryFn: () => services.fetchRoles(toValue(scope)),
       staleTime: 5 * 60_000,
     })

@@ -166,7 +166,7 @@ const errors = computed(() => form.errors.value)
     <Skeleton v-else-if="uuid && isLoading" height="24rem" border-radius="0.75rem" />
 
     <form v-else class="flex flex-col gap-6" novalidate @submit.prevent="submit">
-      <AppCard class="gap-5 p-5!">
+      <AppCard data-tour="details" class="gap-5 p-5!">
         <h2 class="text-lg font-semibold">{{ t('contracts.details') }}</h2>
         <div class="grid gap-5 sm:grid-cols-2">
           <FormField
@@ -274,7 +274,7 @@ const errors = computed(() => form.errors.value)
         </FormField>
       </AppCard>
 
-      <AppCard class="gap-4 p-5!">
+      <AppCard data-tour="visas" class="gap-4 p-5!">
         <div class="flex flex-col gap-1">
           <h2 class="text-lg font-semibold">{{ t('contracts.visas') }}</h2>
           <p class="text-sm text-muted-color">{{ t('contracts.visasHint') }}</p>
@@ -377,6 +377,7 @@ const errors = computed(() => form.errors.value)
         />
         <Button
           type="submit"
+          data-tour="save"
           :label="uuid ? t('contracts.save') : t('contracts.create')"
           :loading="saveContract.isPending.value"
         />

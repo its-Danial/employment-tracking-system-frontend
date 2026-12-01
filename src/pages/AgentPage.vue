@@ -195,6 +195,7 @@ const terms = computed(() => {
               @click="record(PAYMENT_KIND.charge)"
             />
             <Button
+              data-tour="record"
               :label="t('agents.recordPayment')"
               :disabled="!agent"
               @click="record(PAYMENT_KIND.payment)"
@@ -206,7 +207,7 @@ const terms = computed(() => {
       </header>
 
       <!-- What they owe leads; overdue and the last payment answer "should we call them?" -->
-      <AppCard class="gap-6 p-6!">
+      <AppCard data-tour="balance" class="gap-6 p-6!">
         <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <div class="flex flex-col gap-1">
             <span class="text-muted-color">
@@ -268,7 +269,7 @@ const terms = computed(() => {
 
       <!-- One list at a time keeps the page short. Contracts first: that's how the office chases money -->
       <section class="flex flex-col gap-4">
-        <Tabs v-model:value="view" :show-navigators="false">
+        <Tabs v-model:value="view" data-tour="views" :show-navigators="false">
           <TabList class="bg-transparent!">
             <Tab
               v-for="tab in tabs"

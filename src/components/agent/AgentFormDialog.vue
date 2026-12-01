@@ -91,6 +91,7 @@ async function submit() {
     v-model:visible="visible"
     :title="agent ? t('agents.edit') : t('agents.add')"
     :saving="saveAgent.isPending.value"
+    tour="agentForm"
     @submit="submit"
   >
     <FormField :label="t('agents.name')" for="agent-name" :server-error="form.errors.value.name">
@@ -131,7 +132,7 @@ async function submit() {
         />
       </FormField>
     </div>
-    <div v-if="canSeeMoney" class="grid gap-4 sm:grid-cols-2">
+    <div v-if="canSeeMoney" data-tour="money" class="grid gap-4 sm:grid-cols-2">
       <FormField
         :label="t('agents.candidateFee')"
         for="agent-fee"
@@ -192,7 +193,7 @@ async function submit() {
     >
       <Textarea id="agent-notes" v-model="form.values.value.notes" rows="2" auto-resize fluid />
     </FormField>
-    <label class="flex items-center gap-3">
+    <label data-tour="active" class="flex w-fit items-center gap-3">
       <ToggleSwitch v-model="form.values.value.isActive" />
       {{ t('agents.active') }}
     </label>

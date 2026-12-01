@@ -2,7 +2,9 @@
 @import 'tailwindcss-primeui';
 
 @import 'nprogress/nprogress.css' layer(base);
+@import 'driver.js/dist/driver.css' layer(base);
 
 @import './theme';
 @import './base';
 @import './components';
+@import './tour';

@@ -107,7 +107,7 @@ const remove = (company: Company) =>
   <div class="page gap-6">
     <PageHeader :title="t('pageTitles.companies')" :subtitle="t('companies.subtitle')">
       <AccessControl :permission="PERMISSIONS.companies.create">
-        <Button :label="t('companies.add')" @click="openForm()">
+        <Button data-tour="add" :label="t('companies.add')" @click="openForm()">
           <template #icon><PlusIcon /></template>
         </Button>
       </AccessControl>
@@ -120,7 +120,12 @@ const remove = (company: Company) =>
       :empty="!companiesRes?.data.length"
     >
       <template #skeleton><SimpleCardSkeleton /></template>
-      <AppCard v-for="company in companiesRes?.data" :key="company.uuid" class="gap-4">
+      <AppCard
+        v-for="(company, index) in companiesRes?.data"
+        :key="company.uuid"
+        :data-tour="index === 0 ? 'first-card' : undefined"
+        class="gap-4"
+      >
         <div class="flex items-start justify-between gap-2">
           <div class="flex min-w-0 flex-col gap-0.5">
             <span class="font-semibold text-color-emphasis">{{ company.name }}</span>

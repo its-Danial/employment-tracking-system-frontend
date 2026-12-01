@@ -180,7 +180,7 @@ function subjectLink(entry: AuditLogEntry) {
   <div class="page gap-8">
     <PageHeader :title="t('pageTitles.activityLog')" :subtitle="t('audit.subtitle')" />
 
-    <div class="flex flex-wrap items-center gap-3">
+    <div data-tour="filters" class="flex flex-wrap items-center gap-3">
       <Select
         v-if="userOptions.length"
         v-model="filters.userUuid"
@@ -251,7 +251,12 @@ function subjectLink(entry: AuditLogEntry) {
       :class="{ 'opacity-60': isPlaceholderData }"
       :aria-busy="isPlaceholderData"
     >
-      <section v-for="day in days" :key="day.key" class="flex flex-col gap-2">
+      <section
+        v-for="(day, index) in days"
+        :key="day.key"
+        :data-tour="index === 0 ? 'first-day' : undefined"
+        class="flex flex-col gap-2"
+      >
         <h2 class="px-1 text-sm font-semibold text-muted-color">{{ day.label }}</h2>
         <AppCard class="p-0!">
           <ol class="divide-y divide-surface-200 dark:divide-surface-800">

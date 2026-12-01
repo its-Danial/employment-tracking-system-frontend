@@ -1,0 +1,84 @@
+/*
+ * Walkthrough popover (driver.js), restyled to match the app's dialogs. Its own stylesheet sits
+ * in the base layer, so these win without !important.
+ */
+@layer components {
+  .tour-popover {
+    --tour-bg: var(--p-surface-0);
+    --driver-animation-duration: 0.2s;
+    @apply w-[22rem] max-w-[calc(100vw-2rem)] min-w-0 rounded-xl border border-surface-200 bg-(--tour-bg) p-5 text-color shadow-xl dark:border-surface-700;
+    font-family: inherit;
+    line-height: inherit;
+  }
+  .dark .tour-popover {
+    --tour-bg: var(--p-surface-900);
+  }
+
+  .tour-popover .driver-popover-title {
+    @apply pe-8 text-lg leading-snug font-semibold text-color-emphasis;
+    font-family: inherit;
+  }
+  .tour-popover .driver-popover-title:not([style*='none']) + .driver-popover-description {
+    @apply mt-1.5;
+  }
+  .tour-popover .driver-popover-description {
+    @apply text-base text-color;
+    font-family: inherit;
+    line-height: inherit;
+  }
+
+  .tour-popover .driver-popover-close-btn {
+    @apply end-2.5 top-2.5 flex size-8 items-center justify-center rounded-md text-xl text-muted-color transition-colors duration-150 hover:bg-surface-100 hover:text-color focus-visible:outline-2 focus-visible:outline-primary dark:hover:bg-surface-800;
+    inset-inline-start: auto;
+  }
+
+  .tour-popover .driver-popover-footer {
+    @apply mt-5 gap-3 text-start;
+  }
+  .tour-popover .driver-popover-progress-text {
+    @apply text-sm text-muted-color;
+    font-family: inherit;
+  }
+  .tour-popover .driver-popover-navigation-btns {
+    @apply gap-2;
+  }
+  .tour-popover .driver-popover-navigation-btns button + button {
+    margin-inline-start: 0;
+  }
+
+  /* Same shape and feel as the app's buttons: Back is a quiet text button, Next is the main one */
+  .tour-popover .driver-popover-footer-btn {
+    @apply rounded-md px-3.5 py-2 text-sm font-medium transition-[background-color,color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98];
+    font-family: inherit;
+    text-shadow: none;
+  }
+  .tour-popover .driver-popover-prev-btn {
+    @apply bg-transparent text-muted-color hover:bg-surface-100 hover:text-color dark:hover:bg-surface-800;
+    border: 0;
+  }
+  .tour-popover .driver-popover-next-btn {
+    @apply bg-primary text-primary-contrast hover:bg-primary-emphasis;
+    border: 0;
+  }
+  /* There's nothing before the first step */
+  .tour-popover .driver-popover-prev-btn.driver-popover-btn-disabled {
+    display: none;
+  }
+
+  /* The arrow is a border triangle: only the side facing the popover gets the popover colour */
+  .tour-popover .driver-popover-arrow {
+    border-width: 7px;
+  }
+  .tour-popover .driver-popover-arrow-side-left {
+    border-color: transparent transparent transparent var(--tour-bg);
+  }
+  .tour-popover .driver-popover-arrow-side-right {
+    border-color: transparent var(--tour-bg) transparent transparent;
+  }
+  .tour-popover .driver-popover-arrow-side-top {
+    border-color: var(--tour-bg) transparent transparent transparent;
+  }
+  .tour-popover .driver-popover-arrow-side-bottom {
+    border-color: transparent transparent var(--tour-bg) transparent;
+  }
+}

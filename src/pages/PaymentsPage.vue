@@ -161,7 +161,11 @@ const summary = computed(() => [
 
     <!-- The period applies to everything below: totals, entries and who paid -->
     <div class="flex flex-col gap-4">
-      <nav class="flex flex-wrap items-center gap-1" :aria-label="t('payments.dates')">
+      <nav
+        data-tour="period"
+        class="flex flex-wrap items-center gap-1"
+        :aria-label="t('payments.dates')"
+      >
         <button
           v-for="item in periods"
           :key="item.value"
@@ -192,7 +196,10 @@ const summary = computed(() => [
       </nav>
 
       <!-- What's still owed (or collected in the period) leads, the figures it's made of beside it -->
-      <AppCard class="flex-col flex-wrap gap-6 p-6! sm:flex-row sm:items-end sm:justify-between">
+      <AppCard
+        data-tour="totals"
+        class="flex-col flex-wrap gap-6 p-6! sm:flex-row sm:items-end sm:justify-between"
+      >
         <div class="flex flex-col gap-1">
           <span class="text-muted-color">{{ headline.label }}</span>
           <Skeleton v-if="isLoadingTotals" width="12rem" height="2.75rem" />
@@ -217,7 +224,7 @@ const summary = computed(() => [
     </div>
 
     <section class="flex flex-col gap-4">
-      <Tabs v-model:value="view" :show-navigators="false">
+      <Tabs v-model:value="view" data-tour="views" :show-navigators="false">
         <TabList class="bg-transparent!">
           <Tab
             v-for="tab in tabs"

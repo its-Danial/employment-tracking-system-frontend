@@ -658,6 +658,7 @@
     "email": "Email address",
     "role": "Role",
     "noRole": "No role (can't see anything)",
+    "noRoleDescription": "Can log in, but can’t see anything. Pick a role to give them access.",
     "password": "Password",
     "newPassword": "New password",
     "passwordHint": "At least 8 characters.",
@@ -770,5 +771,272 @@
       "other": "Other"
     },
     "times": "{count} times"
+  },
+  "tours": {
+    "help": "Show me around this page",
+    "next": "Next",
+    "back": "Back",
+    "done": "Got it",
+    "close": "Close the guide",
+    "progress": "{current} of {total}",
+    "welcome": {
+      "intro": {
+        "title": "Welcome",
+        "body": "Here is a quick look around. It takes a minute, and you can close it any time."
+      },
+      "menu": {
+        "title": "Your menu",
+        "body": "Every part of the app is here. You only see the parts your role allows."
+      },
+      "help": {
+        "title": "Help on every page",
+        "body": "Lost? Press this on any page to see its guide again."
+      },
+      "account": {
+        "title": "Your account",
+        "body": "Log out here. If you logged in on another computer, you can sign out of it from here too."
+      }
+    },
+    "dashboard": {
+      "pipeline": {
+        "title": "Every candidate, stage by stage",
+        "body": "Each column is one step of the journey, from registration to departure. Click a number to see those people."
+      },
+      "attention": {
+        "title": "What needs you today",
+        "body": "Candidates who are stuck, passports running out and visas filled. Click a card to open the list."
+      },
+      "money": {
+        "title": "Money at a glance",
+        "body": "What came in this month, and what agents still owe you."
+      },
+      "flights": {
+        "title": "Flying soon",
+        "body": "Candidates with a ticket, by flight date."
+      },
+      "latest": {
+        "title": "Latest updates",
+        "body": "The newest changes your team made to candidates."
+      }
+    },
+    "candidates": {
+      "add": {
+        "title": "Add a candidate",
+        "body": "Start here when a new person registers. You can fill in the rest later."
+      },
+      "stages": {
+        "title": "Filter by stage",
+        "body": "Click a stage to see only the people at that step. The number shows how many there are."
+      },
+      "filters": {
+        "title": "Search and narrow down",
+        "body": "Search by name, passport or CNIC, or pick an agent, employer or trade. Needs attention shows anyone who is stuck."
+      },
+      "card": {
+        "title": "A candidate",
+        "body": "The stamp shows their stage. Click the card to open their full file."
+      }
+    },
+    "candidate": {
+      "identity": {
+        "title": "Their details",
+        "body": "Passport, CNIC and contact details. Use Edit to correct anything."
+      },
+      "journey": {
+        "title": "Their journey",
+        "body": "A stamp for every step done so far."
+      },
+      "nextStep": {
+        "title": "Record the next step",
+        "body": "When something happens, like a medical result or a visa, fill it in here. The candidate moves to the next stage."
+      },
+      "history": {
+        "title": "History",
+        "body": "Every change to this candidate, with who made it and when."
+      },
+      "ledger": {
+        "title": "Money",
+        "body": "What this candidate was charged and what has been paid."
+      },
+      "documents": {
+        "title": "Documents",
+        "body": "Keep scans of the passport, medical report and other papers here."
+      }
+    },
+    "candidateForm": {
+      "personal": {
+        "title": "Personal details",
+        "body": "Copy these from the passport and CNIC."
+      },
+      "placement": {
+        "title": "Placement",
+        "body": "Pick the agent who brought them and the visa they will go on. You can leave this for later."
+      },
+      "save": {
+        "title": "Save",
+        "body": "Nothing is saved until you press this."
+      }
+    },
+    "contracts": {
+      "add": {
+        "title": "New contract",
+        "body": "Add a contract when an employer sends you visas."
+      },
+      "status": {
+        "title": "Filter by status",
+        "body": "See only active, on hold, completed or cancelled contracts."
+      },
+      "card": {
+        "title": "A contract",
+        "body": "Each line is a trade, with how many of its visas are filled."
+      }
+    },
+    "contractForm": {
+      "details": {
+        "title": "Contract details",
+        "body": "Who the employer is and the contract number from their papers."
+      },
+      "visas": {
+        "title": "Visas",
+        "body": "Add one line per trade, with the visa number and how many places it has."
+      },
+      "save": {
+        "title": "Save",
+        "body": "Nothing is saved until you press this."
+      }
+    },
+    "payments": {
+      "period": {
+        "title": "Pick the dates",
+        "body": "Everything below follows these dates."
+      },
+      "totals": {
+        "title": "Totals",
+        "body": "What was charged, received and is still owed for these dates."
+      },
+      "views": {
+        "title": "Three views",
+        "body": "Every entry, totals by month, or what each agent owes. To record money, open the candidate or agent it is for."
+      }
+    },
+    "agents": {
+      "add": {
+        "title": "Add an agent",
+        "body": "Add the agents who bring candidates to you."
+      },
+      "sort": {
+        "title": "Who to call first",
+        "body": "Sort by most overdue to see who is late paying."
+      },
+      "card": {
+        "title": "An agent",
+        "body": "Their candidates and what they owe. Click the name to open their account."
+      }
+    },
+    "agent": {
+      "balance": {
+        "title": "What they owe",
+        "body": "Their balance, anything overdue and their last payment. The bar shows how late the unpaid charges are."
+      },
+      "record": {
+        "title": "Record money",
+        "body": "Record each payment they make. Use Add charge when they bring you a candidate."
+      },
+      "views": {
+        "title": "Their account",
+        "body": "Their contracts, candidates, full statement and monthly totals."
+      }
+    },
+    "companies": {
+      "add": {
+        "title": "Add an employer",
+        "body": "The companies abroad that send you visas."
+      },
+      "card": {
+        "title": "An employer",
+        "body": "How many contracts they have and how many of their visas are filled."
+      }
+    },
+    "trades": {
+      "add": {
+        "title": "Add a trade",
+        "body": "The jobs you recruit for, like driver or electrician."
+      },
+      "card": {
+        "title": "A trade",
+        "body": "Use the buttons on a card to edit or delete it."
+      }
+    },
+    "team": {
+      "add": {
+        "title": "Add a person",
+        "body": "Give a colleague their own login. Their role decides what they can see and do."
+      },
+      "list": {
+        "title": "Your team",
+        "body": "Everyone who can log in. You can edit, deactivate or sign out anyone here."
+      }
+    },
+    "activityLog": {
+      "filters": {
+        "title": "Find what happened",
+        "body": "Filter by person, by action or by dates."
+      },
+      "day": {
+        "title": "A record of everything",
+        "body": "Who did what and when, grouped by day. Nobody can change or delete these entries."
+      }
+    },
+    "recordMoney": {
+      "kind": {
+        "title": "What kind of money",
+        "body": "Payment is money you received. Charge is money they now owe you, like a fee. Refund is money you gave back."
+      },
+      "candidate": {
+        "title": "Which candidate",
+        "body": "Link the charge to a candidate, so it shows on their file too."
+      },
+      "amount": {
+        "title": "Amount and date",
+        "body": "The amount in rupees, and the day it happened."
+      },
+      "due": {
+        "title": "Due date",
+        "body": "When it has to be paid by. Leave it empty to use the agent’s usual terms."
+      },
+      "method": {
+        "title": "How it was paid",
+        "body": "Cash, bank transfer, cheque or mobile wallet. Add the receipt number so it’s easy to find later."
+      },
+      "balance": {
+        "title": "Balance after",
+        "body": "What they will owe once this is saved. Check it before you save."
+      }
+    },
+    "agentForm": {
+      "money": {
+        "title": "Fee and time to pay",
+        "body": "The fee you agreed for each candidate, and how many days they get to pay before a charge counts as overdue."
+      },
+      "active": {
+        "title": "Active",
+        "body": "Switch this off when you stop working with them. Their history stays."
+      }
+    },
+    "userForm": {
+      "password": {
+        "title": "Password",
+        "body": "At least 8 characters. Give it to them in person. They can reset it later from the login page."
+      },
+      "role": {
+        "title": "Role",
+        "body": "Decides what they can see and do. Without a role they can’t see anything."
+      },
+      "active": {
+        "title": "Can log in",
+        "body": "Switch this off to block someone without deleting their account."
+      }
+    },
+    "helpDialog": "Show me how to fill this in"
   }
 }

@@ -92,7 +92,11 @@ const userMenuItems = computed<(MenuItem & { iconComponent?: Component })[]>(() 
       </div>
     </header>
 
-    <nav class="flex-1 overflow-y-auto px-2 pt-4" :aria-label="t('nav.navigation')">
+    <nav
+      data-tour="menu"
+      class="flex-1 overflow-y-auto px-2 pt-4"
+      :aria-label="t('nav.navigation')"
+    >
       <ul class="flex flex-col gap-0.5">
         <li
           v-for="link in visibleLinks"
@@ -112,7 +116,7 @@ const userMenuItems = computed<(MenuItem & { iconComponent?: Component })[]>(() 
       </ul>
     </nav>
 
-    <div id="user-menu" class="shrink-0 p-2">
+    <div id="user-menu" data-tour="account" class="shrink-0 p-2">
       <button
         type="button"
         class="flex w-full items-center gap-3 rounded-md p-2 text-start transition-colors hover:bg-white/7"

@@ -80,7 +80,7 @@ const remove = (agent: Agent) =>
   <div class="page gap-6">
     <PageHeader :title="t('pageTitles.agents')" :subtitle="t('agents.subtitle')">
       <AccessControl :permission="PERMISSIONS.agents.create">
-        <Button :label="t('agents.add')" @click="openForm()">
+        <Button data-tour="add" :label="t('agents.add')" @click="openForm()">
           <template #icon><PlusIcon /></template>
         </Button>
       </AccessControl>
@@ -90,6 +90,7 @@ const remove = (agent: Agent) =>
       <Select
         v-if="canSeeMoney"
         v-model="sort"
+        data-tour="sort"
         :options="sortOptions"
         option-label="label"
         option-value="value"
@@ -102,8 +103,9 @@ const remove = (agent: Agent) =>
       <template #skeleton><SimpleCardSkeleton :lines="canSeeMoney ? 3 : 1" /></template>
       <!-- The name is the link and stretches over the card, so the edit buttons stay real buttons -->
       <AppCard
-        v-for="agent in agentsRes?.data"
+        v-for="(agent, index) in agentsRes?.data"
         :key="agent.uuid"
+        :data-tour="index === 0 ? 'first-card' : undefined"
         class="relative gap-4"
         :class="{
           'opacity-70': !agent.isActive,

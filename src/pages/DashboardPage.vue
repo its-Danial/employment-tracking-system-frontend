@@ -46,6 +46,7 @@ const flightDay = (date: string) => {
 
     <!-- The pipeline: one column per stage, left to right like the journey itself -->
     <section
+      data-tour="pipeline"
       class="overflow-x-auto rounded-xl border border-surface-200 bg-surface-0 dark:border-surface-800 dark:bg-surface-900"
       :aria-label="t('candidates.progress')"
     >
@@ -96,7 +97,7 @@ const flightDay = (date: string) => {
       </ol>
     </section>
 
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-tour="attention" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <AppCard class="gap-1">
         <span class="text-sm text-muted-color">{{ t('dashboard.departedRecently') }}</span>
         <Skeleton v-if="isLoading" width="2.5rem" height="1.75rem" />
@@ -148,7 +149,11 @@ const flightDay = (date: string) => {
     </div>
 
     <!-- Only for people who see money: what came in, and what agents still owe -->
-    <div v-if="dashboard?.collected && dashboard.agentAccounts" class="grid gap-3 lg:grid-cols-2">
+    <div
+      v-if="dashboard?.collected && dashboard.agentAccounts"
+      data-tour="money"
+      class="grid gap-3 lg:grid-cols-2"
+    >
       <AppCard
         :to="{ name: RouteName.Payments, query: { view: 'monthly' } }"
         class="flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
@@ -205,7 +210,7 @@ const flightDay = (date: string) => {
     </div>
 
     <div class="grid gap-8 lg:grid-cols-[3fr_2fr]">
-      <section class="flex flex-col gap-3">
+      <section data-tour="flights" class="flex flex-col gap-3">
         <h2 class="text-lg font-semibold">{{ t('dashboard.flyingSoon') }}</h2>
         <div
           class="divide-y divide-surface-200 overflow-hidden rounded-xl border border-surface-200 bg-surface-0 dark:divide-surface-800 dark:border-surface-800 dark:bg-surface-900"
@@ -253,7 +258,7 @@ const flightDay = (date: string) => {
         </div>
       </section>
 
-      <section class="flex flex-col gap-3">
+      <section data-tour="latest" class="flex flex-col gap-3">
         <h2 class="text-lg font-semibold">{{ t('dashboard.latest') }}</h2>
         <ol class="flex flex-col">
           <template v-if="isLoading">

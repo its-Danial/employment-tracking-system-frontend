@@ -82,7 +82,7 @@ const remove = (trade: Trade) =>
   <div class="page gap-6">
     <PageHeader :title="t('pageTitles.trades')" :subtitle="t('trades.subtitle')">
       <AccessControl :permission="PERMISSIONS.trades.create">
-        <Button :label="t('trades.add')" @click="openForm()">
+        <Button data-tour="add" :label="t('trades.add')" @click="openForm()">
           <template #icon><PlusIcon /></template>
         </Button>
       </AccessControl>
@@ -96,7 +96,12 @@ const remove = (trade: Trade) =>
           <Skeleton width="75%" height="0.75rem" />
         </AppCard>
       </template>
-      <AppCard v-for="trade in tradesRes?.data" :key="trade.uuid" class="gap-1">
+      <AppCard
+        v-for="(trade, index) in tradesRes?.data"
+        :key="trade.uuid"
+        :data-tour="index === 0 ? 'first-card' : undefined"
+        class="gap-1"
+      >
         <div class="flex items-start justify-between gap-2">
           <span class="font-semibold text-color-emphasis">{{ trade.name }}</span>
           <CardActions

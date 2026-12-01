@@ -6,10 +6,10 @@ import type {
   CollectedByAgentResponse,
   MoneyTrendsQuery,
   MoneyTrendsResponse,
-  PeriodQuery,
   PaymentTotalsResponse,
   PaymentsQuery,
   PaymentsResponse,
+  PeriodQuery,
 } from './types'
 
 export default {

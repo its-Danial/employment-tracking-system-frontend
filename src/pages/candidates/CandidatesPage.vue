@@ -128,6 +128,7 @@ const sort = computed({
     <PageHeader :title="t('pageTitles.candidates')" :subtitle="t('candidates.subtitle')">
       <AccessControl :permission="PERMISSIONS.candidates.create">
         <Button
+          data-tour="add"
           as="router-link"
           :to="{ name: RouteName.NewCandidate }"
           :label="t('candidates.add')"
@@ -140,6 +141,7 @@ const sort = computed({
     <div class="flex items-start gap-3">
       <!-- Stage tabs: what the office asks most is "who is at visa?", so it's one click -->
       <nav
+        data-tour="stages"
         class="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 pb-1"
         :aria-label="t('candidates.progress')"
       >
@@ -168,7 +170,7 @@ const sort = computed({
       />
     </div>
 
-    <div class="flex flex-wrap items-center gap-3">
+    <div data-tour="filters" class="flex flex-wrap items-center gap-3">
       <SearchField v-model="filters.search" />
       <Select
         v-model="filters.agentUuid"
@@ -238,7 +240,12 @@ const sort = computed({
       :empty="!candidatesRes?.data.length"
     >
       <template #skeleton><CandidateCardSkeleton /></template>
-      <CandidateCard v-for="candidate in candidatesRes?.data" :key="candidate.uuid" :candidate />
+      <CandidateCard
+        v-for="(candidate, index) in candidatesRes?.data"
+        :key="candidate.uuid"
+        :data-tour="index === 0 ? 'first-card' : undefined"
+        :candidate
+      />
       <template #empty>
         <EmptyState :message="hasFilters ? t('common.noResults') : t('candidates.empty')">
           <Button

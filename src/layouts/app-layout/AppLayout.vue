@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import Drawer from 'primevue/drawer'
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import ThemeButton from '@/components/ThemeButton.vue'
 import { useLocaleStore } from '@/stores/locale'
-import { Bars3Icon } from '@heroicons/vue/24/outline'
-import { breakpointsTailwind, useBreakpoints, useStorage } from '@vueuse/core'
+import { useTourStore } from '@/stores/tour'
+import { Bars3Icon, QuestionMarkCircleIcon } from '@heroicons/vue/24/outline'
+import { useIsFetching } from '@tanstack/vue-query'
+import { breakpointsTailwind, useBreakpoints, useStorage, watchDebounced } from '@vueuse/core'
 import SidebarContent from './SidebarContent.vue'
 
 const { t } = useI18n()
 const route = useRoute()
-const { isRtl } = storeToRefs(useLocaleStore())
+const localeStore = useLocaleStore()
+const { isRtl } = storeToRefs(localeStore)
 const isMediumScreen = useBreakpoints(breakpointsTailwind).greater('md')
 
 // Desktop remembers whether the menu was collapsed, the phone drawer always starts closed
@@ -22,6 +25,19 @@ const isMobileDrawerOpen = ref(false)
 watch(
   () => route.fullPath,
   () => (isMobileDrawerOpen.value = false)
+)
+
+const tour = useTourStore()
+const isFetching = useIsFetching()
+watch([() => route.name, () => localeStore.locale], () => tour.stop())
+onBeforeUnmount(() => tour.stop())
+// Waits for the page's data, so the walkthrough points at real content and not skeletons
+watchDebounced(
+  [() => route.name, isFetching],
+  () => {
+    if (!isFetching.value) tour.startIfNew()
+  },
+  { debounce: 600, immediate: true }
 )
 
 function toggleSidebar() {
@@ -73,6 +89,18 @@ function toggleSidebar() {
           <template #icon><Bars3Icon /></template>
         </Button>
         <div class="flex-1" />
+        <Button
+          v-if="tour.pageTour"
+          data-tour="help"
+          :aria-label="t('tours.help')"
+          :title="t('tours.help')"
+          variant="text"
+          severity="secondary"
+          class="size-9"
+          @click="tour.start()"
+        >
+          <template #icon><QuestionMarkCircleIcon /></template>
+        </Button>
         <LanguageSwitcher />
         <ThemeButton />
       </header>

@@ -212,7 +212,7 @@ const backTo = computed(() =>
       class="flex flex-col gap-6"
       @submit="handleSubmit"
     >
-      <AppCard class="gap-5 p-5!">
+      <AppCard data-tour="personal" class="gap-5 p-5!">
         <h2 class="text-lg font-semibold">{{ t('candidates.personal') }}</h2>
         <div class="grid gap-5 sm:grid-cols-2">
           <FormField
@@ -323,7 +323,7 @@ const backTo = computed(() =>
         </div>
       </AppCard>
 
-      <AppCard class="gap-5 p-5!">
+      <AppCard data-tour="placement" class="gap-5 p-5!">
         <h2 class="text-lg font-semibold">{{ t('candidates.placement') }}</h2>
         <div class="grid gap-5 sm:grid-cols-2">
           <FormField
@@ -453,6 +453,7 @@ const backTo = computed(() =>
         />
         <Button
           type="submit"
+          data-tour="save"
           :label="isEdit ? t('candidateForm.save') : t('candidateForm.create')"
           :loading="isSaving"
         />

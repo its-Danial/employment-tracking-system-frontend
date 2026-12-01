@@ -57,13 +57,18 @@ const statusClass: Record<ContractStatus, string> = {
   <div class="page gap-6">
     <PageHeader :title="t('pageTitles.contracts')" :subtitle="t('contracts.subtitle')">
       <AccessControl :permission="PERMISSIONS.contracts.create">
-        <Button as="router-link" :to="{ name: RouteName.NewContract }" :label="t('contracts.add')">
+        <Button
+          data-tour="add"
+          as="router-link"
+          :to="{ name: RouteName.NewContract }"
+          :label="t('contracts.add')"
+        >
           <template #icon><PlusIcon /></template>
         </Button>
       </AccessControl>
     </PageHeader>
     <div class="flex flex-col gap-4">
-      <nav class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+      <nav data-tour="status" class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
         <button
           v-for="status in [undefined, ...Object.values(CONTRACT_STATUS)]"
           :key="status ?? 'all'"
@@ -85,7 +90,12 @@ const statusClass: Record<ContractStatus, string> = {
       :empty="!contractsRes?.data.length"
     >
       <template #skeleton><SimpleCardSkeleton :lines="3" /></template>
-      <AppCard v-for="contract in contractsRes?.data" :key="contract.uuid" class="gap-4">
+      <AppCard
+        v-for="(contract, index) in contractsRes?.data"
+        :key="contract.uuid"
+        :data-tour="index === 0 ? 'first-card' : undefined"
+        class="gap-4"
+      >
         <div class="flex items-start justify-between gap-3">
           <div class="flex min-w-0 flex-col">
             <span class="truncate font-semibold text-color-emphasis">

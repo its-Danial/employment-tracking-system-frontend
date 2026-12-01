@@ -95,7 +95,7 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
 
     <template v-else>
       <template v-if="candidate">
-        <PassportDataPage :candidate>
+        <PassportDataPage data-tour="identity" :candidate>
           <template #actions>
             <StageStamp :candidate class="text-base!" />
             <AccessControl :permission="PERMISSIONS.audit.view">
@@ -122,7 +122,7 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
             </AccessControl>
           </template>
         </PassportDataPage>
-        <VisaStamps :candidate />
+        <VisaStamps data-tour="journey" :candidate />
       </template>
       <template v-else-if="isLoading">
         <Skeleton height="16rem" border-radius="0.75rem" />
@@ -130,7 +130,7 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
       </template>
 
       <AccessControl v-if="candidate?.nextStep" :permission="PERMISSIONS.candidates.update">
-        <NextStepPanel :candidate />
+        <NextStepPanel data-tour="next-step" :candidate />
       </AccessControl>
 
       <div class="grid gap-8 lg:grid-cols-[3fr_2fr]">
@@ -172,7 +172,7 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
         </div>
 
         <div class="flex flex-col gap-6">
-          <section class="flex flex-col gap-3">
+          <section data-tour="history" class="flex flex-col gap-3">
             <h2 class="text-lg font-semibold">{{ t('candidates.history') }}</h2>
             <ol class="flex flex-col">
               <template v-if="isLoading">
@@ -211,9 +211,9 @@ const sections = computed<{ title: string; details: Detail[] }[]>(() => {
           </section>
 
           <AccessControl v-if="candidate" :permission="PERMISSIONS.payments.view">
-            <LedgerPanel :candidate />
+            <LedgerPanel data-tour="ledger" :candidate />
           </AccessControl>
-          <DocumentsPanel v-if="candidate" :candidate />
+          <DocumentsPanel v-if="candidate" data-tour="documents" :candidate />
         </div>
       </div>
     </template>

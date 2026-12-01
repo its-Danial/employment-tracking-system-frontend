@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import DialogTitle from '@/components/form/DialogTitle.vue'
 import FormField from '@/components/form/FormField.vue'
+import { useDialogTour } from '@/composables/use-dialog-tour'
 import { getFieldErrors } from '@/lib/api-errors'
 import { markFirstField } from '@/lib/dialog'
 import { formatBackendDateForDisplay, formatMoney, parsePickedDate, toApiDate } from '@/lib/utils'
@@ -48,6 +50,7 @@ const visible = defineModel<boolean>('visible', { required: true })
 const { t } = useI18n()
 const toast = useToastStore()
 const formRef = useTemplateRef('form')
+const { titleId, start: startTour, dialogProps } = useDialogTour('recordMoney')
 const saving = ref(false)
 
 const emptyValues = (kind: PaymentKind = initialKind ?? kinds[0]!) => ({
@@ -157,15 +160,19 @@ async function submit() {
   <Dialog
     v-model:visible="visible"
     modal
-    :header="t('payments.recordTitle')"
+    v-bind="dialogProps"
     :style="{ width: '32rem' }"
     :breakpoints="{ '640px': '94vw' }"
     @show="markFirstField(formRef)"
   >
+    <template #header>
+      <DialogTitle :id="titleId" :title="t('payments.recordTitle')" has-tour @help="startTour" />
+    </template>
     <form ref="form" class="flex flex-col gap-5" novalidate @submit.prevent="submit">
       <p class="-mt-2 text-muted-color">{{ subject }}</p>
       <SelectButton
         v-if="kindOptions.length > 1"
+        data-tour="kind"
         v-model="values.kind"
         :options="kindOptions"
         option-label="label"
@@ -176,6 +183,7 @@ async function submit() {
       />
       <FormField
         v-if="isCharge && candidates"
+        data-tour="candidate"
         :label="t('payments.forCandidate')"
         for="payment-candidate"
         optional
@@ -193,7 +201,7 @@ async function submit() {
           fluid
         />
       </FormField>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div data-tour="amount" class="grid gap-4 sm:grid-cols-2">
         <FormField :label="t('payments.amount')" for="payment-amount" :server-error="errors.amount">
           <InputNumber
             v-model="values.amount"
@@ -238,6 +246,7 @@ async function submit() {
         </FormField>
         <FormField
           v-if="hasDueDate"
+          data-tour="due"
           :label="t('payments.dueOn')"
           for="payment-due"
           :server-error="errors.dueOn"
@@ -256,7 +265,7 @@ async function submit() {
           />
         </FormField>
       </div>
-      <div v-if="!isCharge" class="grid gap-4 sm:grid-cols-2">
+      <div v-if="!isCharge" data-tour="method" class="grid gap-4 sm:grid-cols-2">
         <FormField
           :label="t('payments.method_label')"
           for="payment-method"
@@ -285,7 +294,12 @@ async function submit() {
       </p>
 
       <div class="flex flex-wrap items-center justify-end gap-3">
-        <p v-if="balanceAfter !== null" class="me-auto text-sm text-muted-color" aria-live="polite">
+        <p
+          v-if="balanceAfter !== null"
+          data-tour="balance"
+          class="me-auto text-sm text-muted-color"
+          aria-live="polite"
+        >
           {{ t('payments.balanceAfter') }}
           <span dir="ltr" class="font-semibold text-color-emphasis">
             {{ formatMoney(balanceAfter) }}

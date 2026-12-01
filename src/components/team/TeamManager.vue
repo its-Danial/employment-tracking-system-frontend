@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useConfirm } from 'primevue/useconfirm'
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { z } from 'zod'
 import { type TeamScope, teamQueries } from '@/api/services/team-services'
@@ -15,6 +15,7 @@ import type { User } from '@/shared/entities'
 import type { UUID } from '@/shared/utils'
 import { useToastStore } from '@/stores/toast'
 import { RouteName } from '@/types/router'
+import { useElementSize } from '@vueuse/core'
 
 /**
  * A company's users: list, add, edit (role, active, new password) and delete. Used by the
@@ -56,10 +57,22 @@ const signOutUser = teamQueries.useSignOutUser()
 const signOutEveryone = teamQueries.useSignOutEveryone()
 
 // "No role" is a real choice. Select shows a null value as empty, so it's also the placeholder.
+// Role names alone mean little to most people, so each one says what it lets them do
 const roleOptions = computed(() => [
-  { uuid: null, name: t('team.noRole') },
-  ...(rolesRes.value?.data ?? []).map((role) => ({ uuid: role.uuid, name: role.name })),
+  { uuid: null, name: t('team.noRole'), description: t('team.noRoleDescription') },
+  ...(rolesRes.value?.data ?? []).map(({ uuid, name, description }) => ({
+    uuid,
+    name,
+    description,
+  })),
 ])
+const roleDescription = (roleUuid: UUID | null | undefined) =>
+  roleOptions.value.find((option) => option.uuid === (roleUuid ?? null))?.description
+// Descriptions wrap, without a limit the list would stretch past the field
+const roleSelect = useTemplateRef<{ $el: HTMLElement }>('roleSelect')
+const { width: roleSelectWidth } = useElementSize(() => roleSelect.value?.$el, undefined, {
+  box: 'border-box',
+})
 
 // --- Add / edit ---
 const isEditing = ref(false)
@@ -162,12 +175,12 @@ const remove = (user: User) =>
       >
         <template #icon><ArrowRightStartOnRectangleIcon /></template>
       </Button>
-      <Button v-if="canCreate" :label="t('team.add')" @click="openForm()">
+      <Button v-if="canCreate" data-tour="add" :label="t('team.add')" @click="openForm()">
         <template #icon><PlusIcon /></template>
       </Button>
     </div>
 
-    <AppCard class="p-0!">
+    <AppCard data-tour="list" class="p-0!">
       <ul class="divide-y divide-surface-200 dark:divide-surface-800" :aria-busy="isLoading">
         <template v-if="isLoading">
           <li v-for="n in 4" :key="n" class="flex items-center gap-3 px-4 py-3">
@@ -195,7 +208,9 @@ const remove = (user: User) =>
               {{ user.email }}
             </span>
           </div>
-          <span class="hidden text-sm sm:block">{{ user.role?.name ?? t('nav.noRole') }}</span>
+          <span class="hidden text-sm sm:block" :title="roleDescription(user.role?.uuid)">
+            {{ user.role?.name ?? t('nav.noRole') }}
+          </span>
           <Tag v-if="!user.isActive" :value="t('team.inactive')" severity="secondary" />
           <div class="flex shrink-0">
             <Button
@@ -254,6 +269,7 @@ const remove = (user: User) =>
       v-model:visible="isEditing"
       :title="editing ? t('team.edit') : t('team.add')"
       :saving="saveUser.isPending.value"
+      tour="userForm"
       @submit="submit"
     >
       <FormField :label="t('team.name')" for="user-name" :server-error="form.errors.value.fullName">
@@ -276,6 +292,7 @@ const remove = (user: User) =>
         />
       </FormField>
       <FormField
+        data-tour="password"
         :label="editing ? t('team.newPassword') : t('team.password')"
         for="user-password"
         :optional="!!editing"
@@ -292,18 +309,33 @@ const remove = (user: User) =>
           fluid
         />
       </FormField>
-      <FormField :label="t('team.role')" for="user-role" :server-error="form.errors.value.roleUuid">
+      <FormField
+        data-tour="role"
+        :label="t('team.role')"
+        for="user-role"
+        :hint="roleDescription(form.values.value.roleUuid)"
+        :server-error="form.errors.value.roleUuid"
+      >
         <Select
+          ref="roleSelect"
           v-model="form.values.value.roleUuid"
           input-id="user-role"
           :options="roleOptions"
+          :overlay-style="{ maxWidth: `${roleSelectWidth}px` }"
           option-label="name"
           option-value="uuid"
           :placeholder="t('team.noRole')"
           fluid
-        />
+        >
+          <template #option="{ option }">
+            <div class="flex flex-col gap-0.5 py-0.5 whitespace-normal">
+              <span class="font-medium">{{ option.name }}</span>
+              <span class="text-sm text-muted-color">{{ option.description }}</span>
+            </div>
+          </template>
+        </Select>
       </FormField>
-      <label class="flex items-center gap-3">
+      <label data-tour="active" class="flex w-fit items-center gap-3">
         <ToggleSwitch v-model="form.values.value.isActive" />
         {{ t('team.active') }}
       </label>
